@@ -44,3 +44,5 @@ scripts/refine.py und scripts/operations.py wurden bereits ausgef�hrt. Nicht e
 - Pilotkonten zun�chst ab 16 per Selbstauskunft; keine verifizierte Alterspr�fung. F�r j�ngere Nutzer geeignetes Elternverfahren pr�fen.
 - Noch kein automatischer Virenscan, OCR-Anonymisierer oder zuverl�ssiger Duplikatdetektor. Storage-Spamschutz und Auth-CAPTCHA vor gr��erem Nutzerstart einrichten.
 - Keine Stripe-Abos, KI-Funktionen oder Werbetracker. Plus/Pro werden nur als sp�tere Ideen beschrieben.
+
+Deployment: Next.js auf Vercel, öffentliche Supabase-Konfiguration in den Projektvariablen.
