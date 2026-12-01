@@ -104,3 +104,6 @@ button,input,textarea,select{font-family:inherit}p{color:#69706c}::selection{bac
 .guest-claim-details{border-top:1px solid #e3e8e3;padding-top:22px;margin-top:30px;font-size:12px}.guest-claim-details summary{cursor:pointer;color:#55715c}.guest-claim-details p{font-size:12px;line-height:1.8;margin:15px 0}
 @media(max-width:900px){.explainer{gap:55px;padding:125px 32px}}
 @media(max-width:760px){.explainer{padding:100px 24px;min-height:0;gap:50px}.step-copy{min-height:155px}.green-cta{padding-top:220px;padding-bottom:110px;min-height:650px}.green-cta h2{font-size:40px}.green-cta p{max-width:300px;margin:0 auto 30px}.archive-access-note{font-size:12px;margin-bottom:25px}.guest-receipt-actions{flex-direction:column}.guest-receipt-actions a{justify-content:center;text-align:center}}
+
+/* Centered authentication page. */
+.login-page.login-page-centered{display:flex;justify-content:center;align-items:flex-start;max-width:560px;min-height:calc(100vh - 80px);margin:0 auto;padding:85px 32px 110px;gap:0}.login-page-centered .auth-panel{max-width:430px;width:100%;margin:0}.login-page-centered .auth-panel h1{font-size:38px;letter-spacing:-1.1px}.login-page-centered .auth-intro{margin-bottom:28px}@media(max-width:760px){.login-page.login-page-centered{padding:55px 24px 80px}.login-page-centered .auth-panel h1{font-size:34px}}
