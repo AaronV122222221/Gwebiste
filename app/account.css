@@ -77,3 +77,14 @@ button,input,textarea,select{font-family:inherit}p{color:#69706c}::selection{bac
 .discovery-hero .hero-inner{z-index:1}
 .discovery-hero .subject-shortcuts a{background:#0b6546;border-color:#ffffff30;color:#fff}
 .discovery-hero .subject-shortcuts a:hover{background:#084f36;border-color:#ffffff70}
+
+/* Deeper green hero and a matching green upload section. */
+.discovery-hero{padding-bottom:145px}
+.green-cta{position:relative;isolation:isolate;overflow:hidden;background:#0e7550;border:0;padding-top:220px;padding-bottom:100px}
+.green-cta>.pixel-transition--to-green{height:170px;bottom:auto;opacity:1;background:#fff}
+.green-cta>:not(canvas){position:relative;z-index:1}
+.green-cta h2{color:#fff}.green-cta p{color:#d8eade}
+.green-cta .cta-mini-mark{color:#a5cdb9}.green-cta .cta-mini-mark span{background:#ffffff0b;border-color:#ffffff30;color:#fff}
+.green-cta .primary{background:#fff;color:#0b6546}.green-cta .primary:hover{background:#edf5ef}
+.green-cta .submit-cta span{color:inherit;-webkit-text-fill-color:currentColor}
+@media(max-width:760px){.discovery-hero{padding-bottom:98px}.green-cta{padding-top:180px;padding-bottom:75px;background:#0e7550}.green-cta>.pixel-transition--to-green{height:135px}}
