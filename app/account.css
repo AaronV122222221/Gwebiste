@@ -107,3 +107,9 @@ button,input,textarea,select{font-family:inherit}p{color:#69706c}::selection{bac
 
 /* Centered authentication page. */
 .login-page.login-page-centered{display:flex;justify-content:center;align-items:flex-start;max-width:560px;min-height:calc(100vh - 80px);margin:0 auto;padding:85px 32px 110px;gap:0}.login-page-centered .auth-panel{max-width:430px;width:100%;margin:0}.login-page-centered .auth-panel h1{font-size:38px;letter-spacing:-1.1px}.login-page-centered .auth-intro{margin-bottom:28px}@media(max-width:760px){.login-page.login-page-centered{padding:55px 24px 80px}.login-page-centered .auth-panel h1{font-size:34px}}
+
+/* Keep the complete site navigation visible while scrolling. */
+.header.clean-header{position:sticky;top:0;z-index:45;width:100%;isolation:isolate;background:#fff}
+html{scroll-padding-top:104px}
+.sample-note{font-size:13px;color:#52675b;line-height:1.6}
+@media(min-width:901px){.account-sidebar{top:104px}}

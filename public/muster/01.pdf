@@ -1,0 +1,84 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 1479 >>
+stream
+0.08 0.19 0.15 rg
+BT /F2 16 Tf 1 0 0 1 52 780 Tm (Altklausuro) Tj ET
+BT /F1 10 Tf 1 0 0 1 385 780 Tm (MUSTER / AUFGABEN) Tj ET
+BT /F2 11 Tf 1 0 0 1 52 737 Tm (Mathematik | 9. Klasse | 1. Halbjahr) Tj ET
+BT /F2 20 Tf 1 0 0 1 52 713 Tm (Lineare Funktionen) Tj ET
+BT /F1 10 Tf 1 0 0 1 52 680 Tm (Arbeitszeit: 45 Minuten | 30 Punkte | drei Aufgaben zu je 10 Punkten) Tj ET
+BT /F1 11 Tf 1 0 0 1 52 657 Tm (Gegeben sind f\(x\) = 2x + 3 und g\(x\) = -x + 9. Ein Fahrradverleih verlangt 3 Euro) Tj ET
+BT /F1 11 Tf 1 0 0 1 52 641 Tm (Grundgeb\374hr und 2 Euro je Stunde.) Tj ET
+BT /F2 11 Tf 1 0 0 1 52 617 Tm (Aufgabe 1 / 10 Punkte) Tj ET
+BT /F1 11 Tf 1 0 0 1 52 593 Tm (Berechne f\(-2\), f\(0\) und f\(4\). Bestimme Steigung, y-Achsenabschnitt und Nullstelle) Tj ET
+BT /F1 11 Tf 1 0 0 1 52 577 Tm (von f.) Tj ET
+BT /F2 11 Tf 1 0 0 1 52 553 Tm (Aufgabe 2 / 10 Punkte) Tj ET
+BT /F1 11 Tf 1 0 0 1 52 529 Tm (Berechne den Schnittpunkt von f und g. Pr\374fe, ob P\(1|5\) und Q\(4|11\) auf f liegen.) Tj ET
+BT /F2 11 Tf 1 0 0 1 52 505 Tm (Aufgabe 3 / 10 Punkte) Tj ET
+BT /F1 11 Tf 1 0 0 1 52 481 Tm (Stelle die Kostenfunktion f\374r den Fahrradverleih auf. Berechne die Kosten f\374r f\374nf) Tj ET
+BT /F1 11 Tf 1 0 0 1 52 465 Tm (Stunden und die maximale Zahl voller Stunden bei 18 Euro Budget.) Tj ET
+0.45 0.48 0.46 rg
+BT /F1 8 Tf 1 0 0 1 52 53 Tm (Selbst erstelltes Muster. Keine echte Altklausur. Keine amtliche Lehrplanfreigabe.) Tj ET
+BT /F1 8 Tf 1 0 0 1 52 39 Tm (Altklausuro | 1) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 1559 >>
+stream
+0.08 0.19 0.15 rg
+BT /F2 16 Tf 1 0 0 1 52 780 Tm (Altklausuro) Tj ET
+BT /F1 10 Tf 1 0 0 1 385 780 Tm (MUSTER / L\326SUNGSHINWEISE) Tj ET
+BT /F2 11 Tf 1 0 0 1 52 737 Tm (Mathematik | 9. Klasse | 1. Halbjahr) Tj ET
+BT /F2 20 Tf 1 0 0 1 52 713 Tm (Lineare Funktionen) Tj ET
+BT /F1 10 Tf 1 0 0 1 52 680 Tm (Die Hinweise dienen zur Selbstkontrolle. Andere fachlich richtige L\366sungen sind m\366glich.) Tj ET
+BT /F2 12 Tf 1 0 0 1 52 657 Tm (Aufgabe 1) Tj ET
+BT /F1 11 Tf 1 0 0 1 52 632 Tm (f\(-2\) = -1; f\(0\) = 3; f\(4\) = 11. Steigung 2, Achsenabschnitt 3, Nullstelle -1,5.) Tj ET
+BT /F2 12 Tf 1 0 0 1 52 608 Tm (Aufgabe 2) Tj ET
+BT /F1 11 Tf 1 0 0 1 52 583 Tm (2x + 3 = -x + 9 ergibt x = 2 und y = 7. Schnittpunkt S\(2|7\). Beide Punkte liegen) Tj ET
+BT /F1 11 Tf 1 0 0 1 52 567 Tm (auf f.) Tj ET
+BT /F2 12 Tf 1 0 0 1 52 543 Tm (Aufgabe 3) Tj ET
+BT /F1 11 Tf 1 0 0 1 52 518 Tm (K\(t\) = 3 + 2t. K\(5\) = 13 Euro. Aus 3 + 2t <= 18 folgt t <= 7,5. Also h\366chstens) Tj ET
+BT /F1 11 Tf 1 0 0 1 52 502 Tm (sieben volle Stunden.) Tj ET
+BT /F1 10 Tf 1 0 0 1 52 478 Tm (Bewertung: je Aufgabe bis zu 10 Punkte. Inhalt und nachvollziehbare Begr\374ndung z\344hlen. Bei) Tj ET
+BT /F1 10 Tf 1 0 0 1 52 463 Tm (offenen Schreib- und Gestaltungsaufgaben auch Aufbau und sprachliche bzw. gestalterische) Tj ET
+BT /F1 10 Tf 1 0 0 1 52 448 Tm (Ausf\374hrung ber\374cksichtigen.) Tj ET
+0.45 0.48 0.46 rg
+BT /F1 8 Tf 1 0 0 1 52 53 Tm (Selbst erstelltes Muster. Keine echte Altklausur. Keine amtliche Lehrplanfreigabe.) Tj ET
+BT /F1 8 Tf 1 0 0 1 52 39 Tm (Altklausuro | 2) Tj ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000456 00000 n 
+0000001987 00000 n 
+0000002123 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+3734
+%%EOF
