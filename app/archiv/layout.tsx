@@ -1,3 +1,3 @@
 import type {Metadata} from 'next';
-export const metadata:Metadata={title:'Archiv | Altklausuro',description:'Schulaufgaben für Gymnasien in Bayern nach Klasse, Fach, Halbjahr und Materialart durchsuchen.'};
+export const metadata:Metadata={title:'Archiv | Altklausuro',description:'Finde passende Schulaufgaben nach Thema, Fach, Klasse und Halbjahr. Starte im kostenlosen Konto mit 3 Credits und sammle weitere durch freigegebene Uploads.'};
 export default function ArchivLayout({children}:{children:React.ReactNode}){return children}
