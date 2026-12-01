@@ -113,3 +113,10 @@ button,input,textarea,select{font-family:inherit}p{color:#69706c}::selection{bac
 html{scroll-padding-top:104px}
 .sample-note{font-size:13px;color:#52675b;line-height:1.6}
 @media(min-width:901px){.account-sidebar{top:104px}}
+
+/* Compact cover: show only the first page, without an embedded scrolling reader. */
+.archive-page .preview-pane{align-self:start;min-height:0;height:170px;padding:8px;overflow:hidden;border:1px solid #e8ede8;background:#f6f7f6}
+.sample-thumbnail{display:block;width:100%;height:100%;object-fit:contain;object-position:top}
+.archive-page .card-pdf{display:block;width:100%;height:154px;border:0;pointer-events:none}
+.pdf-viewer iframe{width:100%;height:min(65vh,640px);border:1px solid #e5e9e5;border-radius:8px;background:#fff}
+@media(max-width:760px){.archive-page .preview-pane{height:132px;padding:6px}.archive-page .card-pdf{height:118px}}
