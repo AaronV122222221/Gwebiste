@@ -127,3 +127,19 @@ html{scroll-padding-top:104px}
 .archive-search input{border:0;border-radius:0;background:transparent;box-shadow:none;outline:none}
 .archive-search input:focus{border:0;box-shadow:none;outline:none}
 @media(max-width:760px){.archive-page .preview-pane{padding:0}}
+
+/* Consistent navigation, legal pages and shared footer. */
+.clean-header nav{display:flex;align-items:center;gap:24px;white-space:nowrap}
+.site-footer{max-width:1238px;margin:0 auto;padding:36px 32px 28px;border-top:1px solid #e8ece8;gap:22px}
+.site-footer .footer-brand{margin:0;display:block}.site-footer .footer-brand .wordmark{font-size:21px;color:#24513d}
+.site-footer .footer-brand p{font-size:12px;margin:7px 0 0;color:#7a827c}
+.site-footer>nav{display:flex;align-items:center;gap:24px;margin-left:auto;font-size:12px}.site-footer>nav a:hover{color:#16734d}
+.site-footer>small{font-size:11px;width:100%;margin-top:5px;border-top:0;padding-top:0;color:#919991}
+.legal-page{max-width:800px;padding:70px 32px 100px;min-height:70vh}.legal-page h1{font-size:43px;letter-spacing:-1.5px;margin:0 0 20px}
+.legal-lead{font-size:15px;color:#6b756d;margin:0 0 30px}.legal-page section{margin-top:35px}
+.legal-page h2{font-size:20px;letter-spacing:-.4px;margin:0 0 12px}.legal-page p{font-size:14px;line-height:1.9}
+.legal-page a,.modal section a{color:#16734d;text-decoration:underline;text-underline-offset:3px}
+.legal-draft{padding:16px 18px;background:#f4f6f4;border-radius:10px;font-size:12px!important}
+.card-meta{flex-wrap:wrap;gap:7px}.card-likes{display:inline-flex;align-items:center;gap:5px;margin-right:10px;color:#647468}
+@media(max-width:1000px){.header.clean-header{height:auto;min-height:90px;display:flex;flex-wrap:wrap;padding:16px 24px 12px;gap:12px}.clean-header nav{display:flex;order:3;flex-basis:100%;gap:24px;font-size:12px;padding-top:6px}.clean-header .header-actions{margin-left:auto}}
+@media(max-width:760px){.header.clean-header{padding:14px 20px 11px}.clean-header nav{gap:20px;font-size:11px}.site-footer{margin:0 20px;padding:28px 0;align-items:flex-start}.site-footer>nav{margin-left:0;width:100%;flex-wrap:wrap;gap:18px}.legal-page{padding:45px 24px 70px}.legal-page h1{font-size:35px}.result-actions{flex-wrap:wrap}.sort-options{flex-wrap:wrap}}
