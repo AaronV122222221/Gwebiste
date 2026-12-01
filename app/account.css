@@ -58,3 +58,13 @@ button,input,textarea,select{font-family:inherit}p{color:#69706c}::selection{bac
 .sidebar-label,.archive-page .sidebar-label{color:#7d8b80}.archive-page .tags span{background:#f1f4f1;color:#7a897e}
 .heart-action.liked svg,.document-save[aria-pressed=true] svg{color:#16734d;fill:#16734d}.rating-stars button.selected,.rating-stars button.selected svg{color:#16734d;fill:#16734d}
 @media(max-width:760px){.login-story{background:#f6f8f6}.discovery-hero{background:#fff}.discovery-hero h1{letter-spacing:-.04em}.green-cta{background:#f7f8f7}}
+
+/* Green pixel dissolve, confined to the homepage hero. */
+.discovery-hero{position:relative;background:#fff url('/pixel-hero.svg') center top/100% 100% no-repeat;border:0;padding-top:74px;padding-bottom:84px}
+.discovery-hero .hero-inner{position:relative;z-index:1;padding-bottom:112px}
+.discovery-hero h1,.discovery-hero h1>span{color:#fff}.discovery-hero p{color:#e2f0e9}.hero-eyebrow{color:#c3dfcf}.hero-eyebrow>span{background:#b4dec3}
+.discovery-search{background:#fff;border-color:#fff;box-shadow:0 6px 24px #0634231a}.discovery-search button{background:#163e2c}.discovery-search button:hover{background:#0b2f20}
+.discovery-search:focus-within{outline-color:#a9d8bd}
+.subject-shortcuts a{background:#ffffff12;color:#f1faf5;border-color:#ffffff30}.subject-shortcuts a:hover{background:#ffffff26;border-color:#ffffff70}
+.subject-shortcuts .all-subjects{background:transparent;color:#fff}
+@media(max-width:760px){.discovery-hero{padding-top:55px;padding-bottom:58px;background-size:160% 100%}.discovery-hero .hero-inner{padding-bottom:100px}.discovery-hero h1{font-size:clamp(44px,12vw,56px)}}
