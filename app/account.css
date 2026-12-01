@@ -92,3 +92,15 @@ button,input,textarea,select{font-family:inherit}p{color:#69706c}::selection{bac
 /* Fine grid is confined to the green CTA surface. */
 .green-cta{background-color:#0e7550;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' viewBox='0 0 6 6'%3E%3Cpath d='M0 6V0H6' fill='none' stroke='white' stroke-opacity='.035' stroke-width='.35'/%3E%3C/svg%3E");background-size:6px 6px}
 @media(max-width:760px){.green-cta{background-size:4px 4px}}
+
+/* More room for the explanation and upload section. */
+.explainer{max-width:1280px;padding:165px 40px;gap:110px;min-height:790px}
+.explain-copy h2{margin-bottom:36px}.explain-tabs{padding-bottom:20px}.step-copy{min-height:160px}.step-copy p{line-height:1.85}
+.green-cta{padding-top:285px;padding-bottom:170px;min-height:760px}
+.green-cta h2{margin-bottom:24px}.green-cta p{margin-bottom:34px}
+.archive-access-note{font-size:13px;line-height:1.75;color:#77827a;margin:0 0 30px;max-width:780px}
+.upload-credit-note{padding:18px 20px;background:#f4f7f4;border-radius:12px;margin:20px 0}.upload-credit-note b{font-size:14px;font-weight:550}.upload-credit-note p{font-size:12px;line-height:1.8;margin:8px 0}.upload-credit-note small{font-size:11px;line-height:1.7;color:#78867b}
+.guest-receipt-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}.guest-recovery{display:block;font-size:12px;line-height:1.7}.guest-recovery textarea{display:block;width:100%;margin-top:12px;resize:vertical;font:12px/1.6 monospace;border:1px solid #dfe5df;border-radius:8px;padding:12px}
+.guest-claim-details{border-top:1px solid #e3e8e3;padding-top:22px;margin-top:30px;font-size:12px}.guest-claim-details summary{cursor:pointer;color:#55715c}.guest-claim-details p{font-size:12px;line-height:1.8;margin:15px 0}
+@media(max-width:900px){.explainer{gap:55px;padding:125px 32px}}
+@media(max-width:760px){.explainer{padding:100px 24px;min-height:0;gap:50px}.step-copy{min-height:155px}.green-cta{padding-top:220px;padding-bottom:110px;min-height:650px}.green-cta h2{font-size:40px}.green-cta p{max-width:300px;margin:0 auto 30px}.archive-access-note{font-size:12px;margin-bottom:25px}.guest-receipt-actions{flex-direction:column}.guest-receipt-actions a{justify-content:center;text-align:center}}
