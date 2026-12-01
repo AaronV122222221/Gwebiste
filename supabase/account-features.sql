@@ -1,0 +1,15 @@
+alter table public.profiles add column avatar_path text;
+create policy profile_avatar_update on public.profiles for update to authenticated using(id=(select auth.uid())) with check(id=(select auth.uid()) and (avatar_path is null or split_part(avatar_path,'/',1)=(select auth.uid())::text));
+grant update(avatar_path) on public.profiles to authenticated;
+create table public.saved_documents(user_id uuid not null references auth.users(id) on delete cascade,document_id uuid not null references public.documents(id) on delete cascade,created_at timestamptz not null default now(),primary key(user_id,document_id));
+alter table public.saved_documents enable row level security;
+create policy saved_read on public.saved_documents for select to authenticated using(user_id=(select auth.uid()));
+create policy saved_insert on public.saved_documents for insert to authenticated with check(user_id=(select auth.uid()) and public.is_approved_document(document_id));
+create policy saved_delete on public.saved_documents for delete to authenticated using(user_id=(select auth.uid()));
+revoke all on public.saved_documents from public,anon;
+grant select,insert,delete on public.saved_documents to authenticated;
+create index saved_document_idx on public.saved_documents(document_id);
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('avatars','avatars',false,2097152,array['image/jpeg','image/png','image/webp']);
+create policy avatar_read on storage.objects for select to authenticated using(bucket_id='avatars' and (storage.foldername(name))[1]=(select auth.uid())::text);
+create policy avatar_insert on storage.objects for insert to authenticated with check(bucket_id='avatars' and (storage.foldername(name))[1]=(select auth.uid())::text);
+create policy avatar_delete on storage.objects for delete to authenticated using(bucket_id='avatars' and (storage.foldername(name))[1]=(select auth.uid())::text);
