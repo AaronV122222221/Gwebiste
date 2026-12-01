@@ -77,3 +77,30 @@ footer{max-width:1220px;margin:auto;border-top:1px solid #e6e6e6;padding:32px 0 
 @media(max-width:760px){.header{height:72px;padding:0 20px}.header-actions{gap:10px}.brand{font-size:20px}.header .small{display:none}main{padding:0 20px}.hero{padding:55px 0 75px;display:block;min-height:0}.hero h1{font-size:clamp(49px,11vw,70px);letter-spacing:-3px}.hero p{font-size:15px}.hero-visual{margin-top:42px}.archive{padding:55px 0 75px}.section-head h2{font-size:35px}.archive-layout{display:block}.filter-sidebar{position:static;margin-bottom:28px}.sidebar-group{padding:18px 0}.archive-search{height:53px}.cards{grid-template-columns:1fr}.share-banner{margin:0 -20px;min-height:0;padding:58px 20px;display:block}.share-number{margin:58px 0 0;max-width:280px}.how{display:block;padding:70px 0 90px}.how-list{margin-top:40px}.how-list>div{grid-template-columns:35px 100px 1fr;gap:10px}footer{margin:0 20px}}
 @media(max-width:440px){.hero h1{font-size:48px}.compare-line span{width:38px;height:38px}.card{grid-template-columns:95px minmax(0,1fr)}.card-content{padding:14px 12px}.card h3{font-size:14px}.card-actions .primary{font-size:9px}.how-list>div{grid-template-columns:30px 1fr;gap:7px}.how-list p{grid-column:2}.share-number strong{font-size:94px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* The archive is a dedicated index page. */
+.archive-page{min-height:75vh}
+.archive-page .archive{border-top:0;padding-top:74px}
+.archive-page .section-head{margin-bottom:39px}
+.archive-page .cards{display:block;border-top:1px solid #111}
+.archive-page .card{display:grid;grid-template-columns:125px minmax(0,1fr);border:0;border-bottom:1px solid #dedede;padding:21px 0;gap:25px;min-height:0}
+.archive-page .card:hover{border-bottom-color:#111}
+.archive-page .preview-pane{min-height:150px;border:0;background:#f2f2f2}
+.archive-page .card-content{padding:3px 0}
+.archive-page .card h3{font-size:20px;margin-top:8px}
+.archive-page .card p{margin-bottom:11px}
+.archive-page .card-meta{margin-top:11px}
+.archive-page .card-actions{border:0;padding:0;margin-top:11px;justify-content:flex-start;gap:15px}
+.archive-page .card-actions .primary{font-size:11px}
+.archive-page .empty{border:0}
+.feedback-panel{border-top:1px solid #ddd;border-bottom:1px solid #ddd;padding:19px 0;margin:24px 0 7px;display:flex;align-items:center;gap:30px;flex-wrap:wrap}
+.heart-action{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:700;padding:9px 0}
+.heart-action b{font-size:12px;color:#777}.heart-action.liked svg{fill:#111;animation:heart-pulse .4s ease}
+.rating-action{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700}
+.rating-stars{display:flex;gap:1px}.rating-stars button{padding:5px 2px;color:#a6a6a6;transition:transform .16s ease,color .16s ease}
+.rating-stars button.selected{color:#111}.rating-stars button.selected svg{fill:#111}.rating-stars button:hover{transform:translateY(-2px)}
+.rating-action small{font-size:10px;font-weight:400;color:#777}
+@keyframes heart-pulse{0%{transform:scale(.75)}55%{transform:scale(1.13)}100%{transform:scale(1)}}
+footer a:not(.brand){font-size:11px;color:#555}footer a:not(.brand):hover{text-decoration:underline}
+@media(max-width:760px){.archive-page .archive{padding-top:47px}.archive-page .card{grid-template-columns:90px minmax(0,1fr);gap:14px;padding:17px 0}.archive-page .preview-pane{min-height:135px}.archive-page .card h3{font-size:17px}.archive-page .card-actions{gap:7px}.feedback-panel{gap:12px}.rating-action{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.heart-action.liked svg{animation:none}.rating-stars button{transition:none}}
