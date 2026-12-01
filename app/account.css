@@ -120,3 +120,10 @@ html{scroll-padding-top:104px}
 .archive-page .card-pdf{display:block;width:100%;height:154px;border:0;pointer-events:none}
 .pdf-viewer iframe{width:100%;height:min(65vh,640px);border:1px solid #e5e9e5;border-radius:8px;background:#fff}
 @media(max-width:760px){.archive-page .preview-pane{height:132px;padding:6px}.archive-page .card-pdf{height:118px}}
+
+/* Search results sit directly on the page, without a separate preview tile. */
+.archive-page .preview-pane{background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
+.archive-page .sample-thumbnail{background:transparent;border:0;border-radius:0;box-shadow:none}
+.archive-search input{border:0;border-radius:0;background:transparent;box-shadow:none;outline:none}
+.archive-search input:focus{border:0;box-shadow:none;outline:none}
+@media(max-width:760px){.archive-page .preview-pane{padding:0}}
