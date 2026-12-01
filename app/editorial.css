@@ -93,6 +93,21 @@ footer{max-width:1220px;margin:auto;border-top:1px solid #e6e6e6;padding:32px 0 
 .archive-page .card-actions{border:0;padding:0;margin-top:11px;justify-content:flex-start;gap:15px}
 .archive-page .card-actions .primary{font-size:11px}
 .archive-page .empty{border:0}
+
+/* Directly selectable archive filters and restrained rounded controls. */
+.primary,.secondary{border-radius:10px;font-weight:600}
+.credits{border-radius:8px}
+.archive-search{border-radius:11px}
+.sidebar-group{display:flex;flex-direction:column}
+.filter-options{display:flex;flex-direction:column;gap:2px;margin-top:2px}
+.filter-option{width:100%;text-align:left;padding:8px 10px;border-radius:8px;color:#555;font-size:13px;line-height:1.35;transition:background .18s ease,color .18s ease}
+.filter-option:hover{background:#f5f5f5;color:#111}
+.filter-option.selected{background:#f0f0f0;color:#111;font-weight:700}
+.sort-options{display:flex;align-items:center;gap:2px;border:1px solid #e5e5e5;border-radius:9px;padding:3px}
+.sort-options button{font-size:11px;padding:7px 9px;border-radius:6px;color:#777}
+.sort-options button.selected{background:#f0f0f0;color:#111;font-weight:700}
+.modal{border-radius:16px}.modal input:not([type=checkbox]),.modal textarea,.modal select{border-radius:9px}.google-button,.file-drop,.review{border-radius:10px}
+@media(max-width:740px){.archive-header .credits{display:none}.archive-header .header-actions .small{display:inline-flex;font-size:11px;padding:8px 10px;min-height:36px}.archive-header .header-actions .small svg{display:none}.archive-header .header-actions{gap:9px}.archive-page .results-top{flex-wrap:wrap;gap:12px}}
 .feedback-panel{border-top:1px solid #ddd;border-bottom:1px solid #ddd;padding:19px 0;margin:24px 0 7px;display:flex;align-items:center;gap:30px;flex-wrap:wrap}
 .heart-action{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:700;padding:9px 0}
 .heart-action b{font-size:12px;color:#777}.heart-action.liked svg{fill:#111;animation:heart-pulse .4s ease}
