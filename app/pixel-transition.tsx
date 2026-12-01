@@ -1,0 +1,70 @@
+'use client';
+import {useEffect,useRef} from 'react';
+
+const clamp=(v:number)=>Math.max(0,Math.min(1,v));
+const smooth=(v:number)=>{v=clamp(v);return v*v*(3-2*v)};
+export default function PixelTransition(){
+ const ref=useRef<HTMLCanvasElement>(null);
+ useEffect(()=>{
+  const canvas=ref.current,hero=canvas?.parentElement;
+  if(!canvas||!hero)return;
+  const ctx=canvas.getContext('2d',{alpha:false});
+  if(!ctx)return;
+  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let frame=0,visible=true,w=0,h=0,step=6,dpr=1;
+  let cells:Array<{x:number;y:number;curve:number;noise:number}>=[];
+  function render(){
+   frame=0;if(!canvas||!hero||!ctx||!visible||document.hidden)return;
+   const box=hero.getBoundingClientRect();
+   const progress=motion.matches?0:clamp(-box.top/Math.max(1,h*.7));
+   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#0e7550';ctx.fillRect(0,0,w,h);
+   // Subtle grid recedes into the green at the top.
+   for(let y=0;y<h*.55;y+=step){
+    ctx.strokeStyle='rgba(255,255,255,'+(.008+.025*Math.pow(y/(h*.55),2))+')';
+    ctx.beginPath();ctx.moveTo(0,y+.5);ctx.lineTo(w,y+.5);ctx.stroke();
+   }
+   ctx.strokeStyle='rgba(255,255,255,.012)';ctx.beginPath();
+   for(let x=0;x<w;x+=step){ctx.moveTo(x+.5,0);ctx.lineTo(x+.5,h*.55)}ctx.stroke();
+   ctx.fillStyle='#fff';
+   for(const c of cells){
+    const edge=h*(.80-.20*c.curve)-progress*h*.075;
+    const density=smooth((c.y-edge+h*.12)/(h*.25));
+    // Fixed symmetric noise makes pixels grow, rather than flicker.
+    const amount=smooth((density-.10+c.noise*.20)/.90);
+    if(amount<.015)continue;
+    const size=step*amount;
+    ctx.fillRect(c.x+(step-size)/2,c.y+(step-size)/2,size+.1,size+.1);
+   }
+   ctx.fillRect(0,h-step,w,step);
+   canvas.dataset.ready='true';
+  }
+  function schedule(){if(!frame&&visible&&!document.hidden)frame=requestAnimationFrame(render)}
+  function resize(){
+   if(!canvas||!hero||!ctx)return;
+   w=hero.clientWidth;h=hero.clientHeight;step=w<600?4:6;dpr=Math.min(window.devicePixelRatio||1,2);
+   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+   const cols=Math.ceil(w/step);
+   cells=[];
+   for(let col=0;col<cols;col++){
+    const x=col*step,nx=(x+step/2-w/2)/(w/2),mirror=Math.min(col,cols-1-col);
+    for(let row=Math.floor(h*.38/step);row*step<h;row++){
+     let hash=Math.imul(mirror+17,374761393)^Math.imul(row+31,668265263);
+     hash=Math.imul(hash^(hash>>>13),1274126177);
+     const noise=((hash^(hash>>>16))>>>0)/4294967295;
+     cells.push({x,y:row*step,curve:nx*nx,noise});
+    }
+   }
+   schedule();
+  }
+  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)schedule();else if(frame){cancelAnimationFrame(frame);frame=0}},{rootMargin:'80px'});
+  const resizeObserver=new ResizeObserver(resize);
+  observer.observe(hero);resizeObserver.observe(hero);
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',resize);
+  document.addEventListener('visibilitychange',schedule);
+  motion.addEventListener('change',schedule);
+  resize();
+  return()=>{cancelAnimationFrame(frame);observer.disconnect();resizeObserver.disconnect();window.removeEventListener('scroll',schedule);window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',schedule);motion.removeEventListener('change',schedule)};
+ },[]);
+ return <canvas ref={ref} className="pixel-transition" aria-hidden="true"/>;
+}
