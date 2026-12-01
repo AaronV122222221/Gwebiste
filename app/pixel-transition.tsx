@@ -35,10 +35,14 @@ export default function PixelTransition({direction='to-white'}:{direction?:'to-w
     const edge=toGreen?h*(.36+.18*c.curve)-progress*h*.14:h*(.88-.14*c.curve)-progress*h*.045;
     const density=toGreen?smooth((c.y-edge)/(h*.30)):smooth((c.y-edge+h*.10)/(h*.19));
     // Fixed symmetric noise makes pixels grow, rather than flicker.
-    const amount=smooth((density-.10+c.noise*.20)/.90);
+    const amount=smooth((density-c.noise+.035)/.07);
     if(amount<.015)continue;
     const size=step*amount;
-    ctx.fillRect(c.x+(step-size)/2,c.y+(step-size)/2,size+.1,size+.1);
+    ctx.fillRect(c.x+(step-size)/2,c.y+(step-size)/2,size+.15,size+.15);
+    if(toGreen&&amount>.99){
+     ctx.strokeStyle='rgba(255,255,255,.035)';ctx.lineWidth=.35;
+     ctx.strokeRect(c.x+.2,c.y+.2,step-.4,step-.4);
+    }
    }
    ctx.fillRect(0,h-step,w,step);
    canvas.dataset.ready='true';

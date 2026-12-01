@@ -88,3 +88,7 @@ button,input,textarea,select{font-family:inherit}p{color:#69706c}::selection{bac
 .green-cta .primary{background:#fff;color:#0b6546}.green-cta .primary:hover{background:#edf5ef}
 .green-cta .submit-cta span{color:inherit;-webkit-text-fill-color:currentColor}
 @media(max-width:760px){.discovery-hero{padding-bottom:98px}.green-cta{padding-top:180px;padding-bottom:75px;background:#0e7550}.green-cta>.pixel-transition--to-green{height:135px}}
+
+/* Fine grid is confined to the green CTA surface. */
+.green-cta{background-color:#0e7550;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' viewBox='0 0 6 6'%3E%3Cpath d='M0 6V0H6' fill='none' stroke='white' stroke-opacity='.035' stroke-width='.35'/%3E%3C/svg%3E");background-size:6px 6px}
+@media(max-width:760px){.green-cta{background-size:4px 4px}}
