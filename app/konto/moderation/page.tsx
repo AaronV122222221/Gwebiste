@@ -4,6 +4,7 @@ import {useEffect, useState} from 'react';
 import {supabase as db} from '../../../lib/supabase';
 import SiteHeader from '../../site-header';
 import './moderation.css';
+import ModerationUsers from './users';
 
 type Submission = {
   id: string;
@@ -20,6 +21,7 @@ type Report = {id: string; title: string; reason: string};
 
 export default function ModerationPage() {
   const [access, setAccess] = useState<'loading'|'guest'|'denied'|'ready'|'error'>('loading');
+  const [admin, setAdmin] = useState(false);
   const [submissions, setSubmissions] = useState<Submission[]>([]);
   const [reports, setReports] = useState<Report[]>([]);
   const [reportsUnavailable, setReportsUnavailable] = useState(false);
@@ -43,15 +45,15 @@ export default function ModerationPage() {
         setAccess('guest');
         return;
       }
-      const profile = await client.from('profiles').select('is_admin').eq('id', user.id).single();
+      const profile = await client.from('profiles').select('is_admin,is_moderator').eq('id', user.id).single();
       if (!active) return;
-      if (profile.error || profile.data?.is_admin !== true) {
+      if (profile.error || (!profile.data?.is_admin && !profile.data?.is_moderator)) {
         setAccess(profile.error ? 'error' : 'denied');
         return;
       }
       const [queue, flagged] = await Promise.all([
         client.rpc('pending_submissions'),
-        client.rpc('list_reports'),
+        profile.data?.is_admin ? client.rpc('list_reports') : Promise.resolve({data: [], error: null}),
       ]);
       if (!active) return;
       if (queue.error) {
@@ -61,6 +63,7 @@ export default function ModerationPage() {
       setSubmissions(queue.data ?? []);
       setReports(flagged.data ?? []);
       setReportsUnavailable(Boolean(flagged.error));
+      setAdmin(profile.data?.is_admin === true);
       setAccess('ready');
     }
     void load().catch(() => { if (active) setAccess('error'); });
@@ -68,6 +71,7 @@ export default function ModerationPage() {
       if (event === 'SIGNED_OUT' && active) {
         active = false;
         setAccess('guest');
+        setAdmin(false);
         setSubmissions([]);
         setReports([]);
         setSelected(null);
@@ -139,7 +143,7 @@ export default function ModerationPage() {
       <h1>Moderation</h1>
       {access === 'loading' && <p role="status">Die Moderation wird geladen.</p>}
       {access === 'guest' && <p><a href="/anmelden">Melde dich mit deinem Admin-Konto an.</a></p>}
-      {access === 'denied' && <p>Diese Seite ist nur für Administratoren zugänglich.</p>}
+      {access === 'denied' && <p>Diese Seite ist nur für Admins und Moderatoren zugänglich.</p>}
       {access === 'error' && <p role="alert">Die Moderation konnte nicht geladen werden. <button onClick={() => window.location.reload()}>Erneut versuchen</button></p>}
       {access === 'ready' && <>
         {notice && <p className="account-notice" role="status">{notice}</p>}
@@ -168,7 +172,7 @@ export default function ModerationPage() {
           {busy && selected.file_path && !fileUrl && <p role="status">Dateivorschau wird geladen.</p>}
           {fileUrl && <><p><a href={fileUrl} target="_blank" rel="noreferrer">Datei in neuem Tab öffnen</a></p><iframe title={'Vorschau: ' + selected.title} src={fileUrl} sandbox=""/></>}
         </section>}
-        <details className="moderation-reports">
+        {admin && <details className="moderation-reports">
           <summary>Inhaltsmeldungen{reportsUnavailable ? '' : ' (' + reports.length + ')'}</summary>
         {reportsUnavailable ? <p>Die Inhaltsmeldungen konnten nicht geladen werden.</p> : reports.length === 0 ? <p>Keine offenen Meldungen.</p> :
           <div className="moderation-table-scroll"><table>
@@ -181,7 +185,8 @@ export default function ModerationPage() {
               </div></td>
             </tr>)}</tbody>
           </table></div>}
-        </details>
+        </details>}
+        {admin && <ModerationUsers/>}
       </>}
     </main>
   </>;
