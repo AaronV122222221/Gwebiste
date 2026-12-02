@@ -12,9 +12,10 @@ export default function LearningEvidence() {
     <section className="exam-proof" aria-labelledby="learning-heading">
       <div className="exam-proof-lead">
         <header className="exam-proof-intro">
-          <h2 id="learning-heading">Übe so, <span>wie du geprüft wirst.</span></h2>
-          <p>Du hast alle Hausaufgaben gemacht und die Buchaufgaben geübt. Dann kommt in der Klausur eine Aufgabe, wie du sie noch nie gesehen hast. Bis du weißt, wie du anfangen sollst, ist schon Zeit weg.</p>
-          <p>Mit Altklausuren übst du, wie Aufgaben auf Klausurniveau gestellt werden. Hast du einen ähnlichen Aufgabentyp schon gelöst, erkennst du das Muster auch bei einer neuen Fragestellung und findest schneller den passenden Lösungsweg.</p>
+          <h2 id="learning-heading">Warum es sich lohnt, <span>mit Altklausuren zu üben.</span></h2>
+          <p>Viele kennen das Problem. Du machst sämtliche Hausaufgaben und Buchübungen und stehst in der Klausur trotzdem vor Aufgaben, die du so noch nie gesehen hast. Die Folge sind Zeitnot oder ein Blackout.</p>
+          <p>Genau hier hilft <strong>Pattern Recognition (Mustererkennung)</strong>. Wenn du einen Aufgabentyp bereits kennst, kannst du den passenden Lösungsweg in der Prüfung schneller abrufen. Schulbücher und Hausaufgaben bilden das Prüfungsniveau oft nur teilweise ab. Genau dann fehlt dir diese Erfahrung.</p>
+          <p>Altklausuren schließen diese Lücke. Lern-YouTuber empfehlen sie zur Vorbereitung, und eine Studie zeigt einen Zusammenhang zwischen Probeklausuren und besseren Noten.</p>
           <a className="exam-proof-cta" href="/archiv">Passende Altklausuren finden</a>
         </header>
         <figure className="exam-proof-meme">
@@ -24,7 +25,7 @@ export default function LearningEvidence() {
       </div>
 
       <section className="exam-proof-voices" aria-labelledby="exam-proof-voices">
-        <h3 id="exam-proof-voices">Zitate von Lern-YouTubern</h3>
+        <h3 id="exam-proof-voices">Was Lern-YouTuber zur Prüfungsvorbereitung sagen</h3>
         <div className="exam-proof-quotes">
           {videos.map(({ name, topic, id, seconds, time, quote }) => (
             <figure className="exam-proof-quote" key={id}>
