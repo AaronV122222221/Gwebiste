@@ -13,11 +13,11 @@ export default function LearningEvidence() {
       <div className="exam-proof-lead">
         <header className="exam-proof-intro">
           <h2 id="learning-heading">Übe so, <span>wie du geprüft wirst.</span></h2>
-          <p>Mit Altklausuren siehst du, wie Aufgaben in deiner Jahrgangsstufe gestellt werden. Du übst, den passenden Ansatz selbst zu finden und aus deinen Fehlern zu lernen.</p>
+          <p>Löse echte Klausuraufgaben ohne Notizen und mit Zeitlimit. Vergleiche danach deinen Lösungsweg mit der Musterlösung, wenn es eine gibt. So siehst du, welche Aufgabentypen du erkennst, wo du Zeit verlierst und was du gezielt nachüben solltest.</p>
         </header>
         <figure className="exam-proof-meme">
-          <img src="https://i.imgflip.com/40b9nt.jpg" loading="lazy" decoding="async" referrerPolicy="no-referrer" alt="Math-Lady-Meme: Der Lehrer sagt, der Test werde leicht. Darunter schaut eine Frau ratlos auf viele Formeln." />
-          <figcaption><a href="https://imgflip.com/i/40b9nt">Original-Meme auf Imgflip <ArrowUpRight size={13} aria-hidden="true" /></a></figcaption>
+          <img src="https://i.imgflip.com/32alok.jpg" width={620} height={413} loading="lazy" decoding="async" referrerPolicy="no-referrer" alt="Meme über Unterricht, Hausaufgaben und Klausur: Im Unterricht ist 2 plus 2 gefragt. In der Klausur soll man aus einer Aufgabe über Äpfel und einen Zug die Masse der Sonne berechnen." />
+          <figcaption><span>„Der Test wird nicht so schwer.“</span> <a href="https://imgflip.com/i/32alok">Meme auf Imgflip <ArrowUpRight size={13} aria-hidden="true" /></a></figcaption>
         </figure>
       </div>
 
@@ -41,7 +41,7 @@ export default function LearningEvidence() {
       </section>
 
       <div className="exam-proof-bottom">
-        <p><strong>61 % gegenüber 38 %</strong> richtige Antworten im späteren Mathetest nach gemischtem Üben bzw. Üben in Themenblöcken. Untersucht wurden 54 siebte Klassen. <a href="https://doi.org/10.1037/edu0000367">Studie lesen</a></p>
+        <p><strong>Probeklausuren und bessere Noten.</strong> In US-Ingenieurkursen hing die Teilnahme an Probeklausuren mit besseren Prüfungs- und Kursnoten zusammen. Die Studie zeigt einen Zusammenhang. <a href="https://openprairie.sdstate.edu/asee_nmws_2020_pubs/18/">Studie lesen</a></p>
         <a className="exam-proof-cta" href="/archiv?fach=Mathematik">Mathe-Altklausuren finden</a>
       </div>
       <style>{styles}</style>
@@ -80,9 +80,9 @@ const styles = `
   }
   .exam-proof-intro h2 span { color: var(--proof-green); }
   .exam-proof-intro p { max-width: 46ch; margin-top: 16px; font-size: clamp(1rem, 1.5vw, 1.125rem); }
-  .exam-proof-meme { width: min(100%, 340px); justify-self: center; }
+  .exam-proof-meme { width: min(100%, 420px); justify-self: center; }
   .exam-proof-meme img { display: block; width: 100%; height: auto; border-radius: 12px; }
-  .exam-proof-meme figcaption { margin-top: 8px; font-size: .8125rem; color: var(--proof-muted); }
+  .exam-proof-meme figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; margin-top: 8px; font-size: .8125rem; color: var(--proof-muted); }
   .exam-proof-meme figcaption a { display: inline-flex; min-height: 28px; align-items: center; gap: 5px; }
   .exam-proof a:hover { text-decoration: underline; text-underline-offset: .22em; }
   .exam-proof-voices { margin-top: clamp(38px, 6vw, 75px); }
