@@ -30,7 +30,7 @@ export default function Home() {
               <a className="all-subjects" href="/archiv">Alle Fächer<ArrowRight size={14} aria-hidden="true" /></a>
             </div>
             <div className="hero-share">
-              <a className="primary hero-share-cta" href="/archiv?upload=1">Klausur teilen<ArrowUpRight size={17} aria-hidden="true" /></a>
+              <a className="primary hero-share-cta" href="/archiv?upload=1">Jetzt Altklausur hochladen<ArrowUpRight size={17} aria-hidden="true" /></a>
               <span>Upload ohne Konto · 5 Credits nach Freigabe und Zuordnung</span>
             </div>
             <p className="archive-start-note">Das Archiv wird aufgebaut. <a href="/muster/01.pdf">Kostenloses Muster ansehen</a></p>
@@ -46,7 +46,7 @@ export default function Home() {
           <div className="cta-mini-mark" aria-hidden="true"><span>1</span><ArrowRight size={24} /><span>5</span></div>
           <h2>Deine alte Klausur.<br />Eine Übung für die nächste Klasse.</h2>
           <p>Teile eine zurückgegebene Klausur mit Erlaubnis. Andere können damit üben. Nach Freigabe und Zuordnung zu deinem Konto bekommst du 5 Credits.</p>
-          <a className="primary submit-cta" href="/archiv?upload=1"><span>Klausur teilen</span><ArrowUpRight size={18} aria-hidden="true" /></a>
+          <a className="primary submit-cta" href="/archiv?upload=1"><span>Jetzt Altklausur hochladen</span><ArrowUpRight size={18} aria-hidden="true" /></a>
           <small className="cta-reassurance">Upload ohne Anmeldung. Entferne vorher Namen, Noten und persönliche Angaben.</small>
         </section>
       </main>
