@@ -7,5 +7,5 @@ import './globals.css';
 import './editorial.css';
 import './fresh.css';
 import './account.css';
-export const metadata: Metadata = { title: 'Altklausuro | Altklausuren finden und gezielt üben', description: 'Altklausuren für Bayerns Gymnasien: Aufgaben nach Fach, Klasse und Thema finden, selbst üben und Klausuren mit Erlaubnis teilen. Kostenlos mit Credits.' };
+export const metadata: Metadata = { metadataBase: new URL('https://midavate.com'), title: 'Altklausuro | Altklausuren finden und gezielt üben', description: 'Altklausuren für Bayerns Gymnasien: Aufgaben nach Fach, Klasse und Thema finden, selbst üben und Klausuren mit Erlaubnis teilen. Kostenlos mit Credits.' };
 export default function Layout({children}:{children:React.ReactNode}) {return <html lang="de"><body className={geist.variable+' '+display.variable}>{children}<SiteFooter/></body></html>}
