@@ -12,10 +12,10 @@ export default function LearningEvidence() {
     <section className="exam-proof" aria-labelledby="learning-heading">
       <div className="exam-proof-lead">
         <header className="exam-proof-intro">
-          <h2 id="learning-heading">Warum es sich lohnt, <span>mit Altklausuren zu üben.</span></h2>
+          <h2 id="learning-heading">In der Klausur zählt <span>der richtige Ansatz.</span></h2>
           <p>Viele kennen das Problem. Du machst sämtliche Hausaufgaben und Buchübungen und stehst in der Klausur trotzdem vor Aufgaben, die du so noch nie gesehen hast. Die Folge sind Zeitnot oder ein Blackout.</p>
           <p>Genau hier hilft <strong>Pattern Recognition (Mustererkennung)</strong>. Wenn du einen Aufgabentyp bereits kennst, kannst du den passenden Lösungsweg in der Prüfung schneller abrufen. Schulbücher und Hausaufgaben bilden das Prüfungsniveau oft nur teilweise ab. Genau dann fehlt dir diese Erfahrung.</p>
-          <p>Altklausuren schließen diese Lücke. Lern-YouTuber empfehlen sie zur Vorbereitung, und eine Studie zeigt einen Zusammenhang zwischen Probeklausuren und besseren Noten.</p>
+          <p>Altklausuren schließen diese Lücke. Deshalb empfehlen Lernexperten sie als wirksame Vorbereitung auf gute Noten. Auch Studien zu Übungstests zeigen Vorteile für die Prüfungsleistung.</p>
           <a className="exam-proof-cta" href="/archiv">Passende Altklausuren finden</a>
         </header>
         <figure className="exam-proof-meme">
