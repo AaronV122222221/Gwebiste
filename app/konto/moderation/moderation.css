@@ -1,0 +1,15 @@
+.moderation-page { max-width: 1240px; margin: auto; padding: 48px clamp(16px, 4vw, 36px) 90px; }
+.moderation-page h1 { margin: 20px 0 32px; }
+.moderation-page h2 { margin: 30px 0 14px; }
+.moderation-table-scroll { overflow-x: auto; border: 1px solid #dfe7df; border-radius: 12px; }
+.moderation-page table { border-collapse: collapse; width: 100%; text-align: left; }
+.moderation-page th, .moderation-page td { padding: 12px 16px; border-bottom: 1px solid #dfe7df; }
+.moderation-page thead { background: #eef5ee; }
+.moderation-page tbody tr:last-child > * { border-bottom: 0; }
+.moderation-actions { display: flex; flex-wrap: wrap; gap: 8px; min-width: 168px; }
+.moderation-preview { margin-top: 24px; padding: 20px; border: 1px solid #dfe7df; border-radius: 12px; }
+.moderation-preview h2 { margin-top: 0; }
+.moderation-preview pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.moderation-preview iframe { width: 100%; min-height: 55vh; border: 1px solid #dfe7df; }
+.moderation-reports { margin-top: 32px; }
+.moderation-reports summary { cursor: pointer; margin-bottom: 12px; }

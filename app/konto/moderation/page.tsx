@@ -1,0 +1,188 @@
+'use client';
+
+import {useEffect, useState} from 'react';
+import {supabase as db} from '../../../lib/supabase';
+import SiteHeader from '../../site-header';
+import './moderation.css';
+
+type Submission = {
+  id: string;
+  title: string;
+  subject: string;
+  grade: number;
+  created_at?: string;
+  rights_note?: string;
+  content?: string;
+  file_path?: string;
+};
+
+type Report = {id: string; title: string; reason: string};
+
+export default function ModerationPage() {
+  const [access, setAccess] = useState<'loading'|'guest'|'denied'|'ready'|'error'>('loading');
+  const [submissions, setSubmissions] = useState<Submission[]>([]);
+  const [reports, setReports] = useState<Report[]>([]);
+  const [reportsUnavailable, setReportsUnavailable] = useState(false);
+  const [selected, setSelected] = useState<Submission | null>(null);
+  const [fileUrl, setFileUrl] = useState('');
+  const [notice, setNotice] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    const client = db;
+    if (!client) {
+      setAccess('error');
+      return;
+    }
+    let active = true;
+    async function load() {
+      if (!client) return;
+      const {data: {user}} = await client.auth.getUser();
+      if (!active) return;
+      if (!user) {
+        setAccess('guest');
+        return;
+      }
+      const profile = await client.from('profiles').select('is_admin').eq('id', user.id).single();
+      if (!active) return;
+      if (profile.error || profile.data?.is_admin !== true) {
+        setAccess(profile.error ? 'error' : 'denied');
+        return;
+      }
+      const [queue, flagged] = await Promise.all([
+        client.rpc('pending_submissions'),
+        client.rpc('list_reports'),
+      ]);
+      if (!active) return;
+      if (queue.error) {
+        setAccess('error');
+        return;
+      }
+      setSubmissions(queue.data ?? []);
+      setReports(flagged.data ?? []);
+      setReportsUnavailable(Boolean(flagged.error));
+      setAccess('ready');
+    }
+    void load().catch(() => { if (active) setAccess('error'); });
+    const {data: {subscription}} = client.auth.onAuthStateChange(event => {
+      if (event === 'SIGNED_OUT' && active) {
+        active = false;
+        setAccess('guest');
+        setSubmissions([]);
+        setReports([]);
+        setSelected(null);
+        setFileUrl('');
+      }
+    });
+    return () => { active = false; subscription.unsubscribe(); };
+  }, []);
+
+  async function review(submission: Submission) {
+    if (!db || access !== 'ready' || busy) return;
+    setSelected(submission);
+    setFileUrl('');
+    setNotice('');
+    if (!submission.file_path) return;
+    setBusy(true);
+    try {
+      const result = await db.storage.from('exams').createSignedUrl(submission.file_path, 600);
+      if (result.error) throw result.error;
+      setFileUrl(result.data.signedUrl);
+    } catch {
+      setNotice('Die Datei konnte nicht geöffnet werden. Bitte versuche es erneut.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function decide(id: string, approve: boolean) {
+    if (!db || access !== 'ready' || busy) return;
+    if (approve && !window.confirm('Hast du Inhalt, Veröffentlichungsrechte, Anonymisierung und mögliche Duplikate geprüft?')) return;
+    setBusy(true);
+    setNotice('');
+    try {
+      const {error} = await db.rpc('moderate_document', {doc_id:id, approve});
+      if (error) throw error;
+      setSubmissions(rows => rows.filter(row => row.id !== id));
+      if (selected?.id === id) {
+        setSelected(null);
+        setFileUrl('');
+      }
+      setNotice(approve ? 'Klausur freigegeben.' : 'Klausur abgelehnt.');
+    } catch {
+      setNotice('Die Entscheidung konnte nicht gespeichert werden. Bitte versuche es erneut.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function resolveReport(id: string, withdraw: boolean) {
+    if (!db || access !== 'ready' || busy) return;
+    setBusy(true);
+    setNotice('');
+    try {
+      const {error} = await db.rpc('resolve_report', {report_id:id, withdraw});
+      if (error) throw error;
+      setReports(rows => rows.filter(row => row.id !== id));
+      setNotice(withdraw ? 'Dokument gesperrt.' : 'Meldung abgeschlossen.');
+    } catch {
+      setNotice('Die Meldung konnte nicht bearbeitet werden. Bitte versuche es erneut.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return <>
+    <SiteHeader/>
+    <main className="moderation-page">
+      <a href="/konto">Zurück zum Konto</a>
+      <h1>Moderation</h1>
+      {access === 'loading' && <p role="status">Die Moderation wird geladen.</p>}
+      {access === 'guest' && <p><a href="/anmelden">Melde dich mit deinem Admin-Konto an.</a></p>}
+      {access === 'denied' && <p>Diese Seite ist nur für Administratoren zugänglich.</p>}
+      {access === 'error' && <p role="alert">Die Moderation konnte nicht geladen werden. <button onClick={() => window.location.reload()}>Erneut versuchen</button></p>}
+      {access === 'ready' && <>
+        {notice && <p className="account-notice" role="status">{notice}</p>}
+        <h2>Uploads zur Prüfung ({submissions.length})</h2>
+        {submissions.length === 0 ? <p>Keine Einreichungen zur Prüfung.</p> :
+          <div className="moderation-table-scroll">
+            <table>
+              <thead><tr><th scope="col">Dokument</th><th scope="col">Fach / Klasse</th><th scope="col">Eingereicht</th><th scope="col">Aktionen</th></tr></thead>
+              <tbody>{submissions.map(row => <tr key={row.id}>
+                <th scope="row">{row.title}</th>
+                <td>{row.subject} · {row.grade >= 12 ? 'Q' + row.grade : row.grade + '. Klasse'}</td>
+                <td>{row.created_at ? new Date(row.created_at).toLocaleDateString('de-DE') : '–'}</td>
+                <td><div className="moderation-actions">
+                  <button className="secondary" disabled={busy} onClick={() => review(row)}>Ansehen</button>
+                  <button className="primary" disabled={busy} onClick={() => decide(row.id, true)}>Annehmen</button>
+                  <button className="secondary" disabled={busy} onClick={() => decide(row.id, false)}>Ablehnen</button>
+                </div></td>
+              </tr>)}</tbody>
+            </table>
+          </div>}
+        {selected && <section className="moderation-preview" aria-label="Dokumentvorschau">
+          <h2 tabIndex={-1} ref={element => { element?.focus(); }}>{selected.title}</h2>
+          <button className="secondary" disabled={busy} onClick={() => {setSelected(null);setFileUrl('');}}>Vorschau schließen</button>
+          {selected.rights_note && <p><strong>Rechtehinweis</strong> {selected.rights_note}</p>}
+          {selected.content && <pre className="document-text">{selected.content}</pre>}
+          {busy && selected.file_path && !fileUrl && <p role="status">Dateivorschau wird geladen.</p>}
+          {fileUrl && <><p><a href={fileUrl} target="_blank" rel="noreferrer">Datei in neuem Tab öffnen</a></p><iframe title={'Vorschau: ' + selected.title} src={fileUrl} sandbox=""/></>}
+        </section>}
+        <details className="moderation-reports">
+          <summary>Inhaltsmeldungen{reportsUnavailable ? '' : ' (' + reports.length + ')'}</summary>
+        {reportsUnavailable ? <p>Die Inhaltsmeldungen konnten nicht geladen werden.</p> : reports.length === 0 ? <p>Keine offenen Meldungen.</p> :
+          <div className="moderation-table-scroll"><table>
+            <thead><tr><th scope="col">Dokument</th><th scope="col">Grund</th><th scope="col">Aktionen</th></tr></thead>
+            <tbody>{reports.map(report => <tr key={report.id}>
+              <th scope="row">{report.title}</th><td>{report.reason}</td>
+              <td><div className="moderation-actions">
+                <button className="secondary" disabled={busy} onClick={() => resolveReport(report.id, false)}>Erledigt</button>
+                <button className="secondary" disabled={busy} onClick={() => resolveReport(report.id, true)}>Dokument sperren</button>
+              </div></td>
+            </tr>)}</tbody>
+          </table></div>}
+        </details>
+      </>}
+    </main>
+  </>;
+}
