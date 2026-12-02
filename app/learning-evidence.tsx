@@ -1,22 +1,3 @@
-export default function LearningEvidence() {
-  return (
-    <section className="landing-evidence landing-shell" aria-labelledby="evidence-heading">
-      <div>
-        <h2 id="evidence-heading">Weißt du, wie du die Aufgabe angehen würdest?</h2>
-        <p>Beim Lesen wirkt der Stoff oft vertraut. Erst beim Lösen merkst du, welche Schritte du selbst kannst und wo du noch üben solltest.</p>
-        <div className="landing-example">
-          <p><strong>Zum Beispiel in Geschichte:</strong> „Beschreibe“ fragt danach, was passiert. Bei „Erkläre“ arbeitest du heraus, warum es passiert.</p>
-          <p>Löse eine alte Aufgabe ohne Lernzettel, prüfe deine Antwort und probiere denselben Aufgabentyp mit einem anderen Thema.</p>
-        </div>
-      </div>
-      <aside className="landing-research" aria-labelledby="research-heading">
-        <h3 id="research-heading">Was Übungstests bringen</h3>
-        <p><strong className="landing-stat">50 Experimente</strong> Eine Übersicht mit 5.374 Teilnehmenden fand Vorteile des aktiven Abrufens in verschiedenen Fächern und Bildungsstufen.</p>
-        <a href="https://doi.org/10.1007/s10648-021-09595-9">Agarwal, Nunes &amp; Blunt, 2021 <span aria-hidden="true">↗</span></a>
-        <p>Auch im naturwissenschaftlichen Unterricht der 8. Klasse schnitten Schüler bei abgefragten Inhalten besser ab, wenn sie diese zuvor in kurzen Quizzen geübt hatten.</p>
-        <a href="https://pdf.poojaagarwal.com/McDaniel_Agarwal_etal_2011_JEP.pdf">McDaniel und Kollegen, 2011 <span aria-hidden="true">↗</span></a>
-        <p className="landing-research-note">Die Studien untersuchten Lernmethoden im Unterricht.</p>
-      </aside>
-    </section>
-  );
-}
+import StudyVoices from './study-voices';
+
+export default function LearningEvidence(){return <section className="learning-evidence" aria-labelledby="learning-heading"><div className="learning-copy"><h2 id="learning-heading">Erkenne Aufgabenmuster.<br/>Finde deinen Lösungsweg.</h2><p>Altklausuren zeigen dir, wie ein Thema abgefragt werden kann. In Geschichte heißt „beschreibe“ zum Beispiel, dass du sagst, was passiert. Bei „erkläre“ zeigst du auch, warum.</p><ol className="learning-benefits"><li><span>01</span><div><h3>Verstehe die Aufgabenstellung.</h3><p>Vergleiche Operatoren, Aufgabentypen und ähnliche Lösungswege.</p></div></li><li><span>02</span><div><h3>Teste dein Wissen.</h3><p>Löse eine Aufgabe zunächst ohne Hilfe. Prüfe anschließend deinen Weg, mit einer Lösung, falls vorhanden.</p></div></li><li><span>03</span><div><h3>Übe gezielt weiter.</h3><p>Notiere offene Schritte und bearbeite später eine ähnliche Aufgabe noch einmal.</p></div></li></ol><StudyVoices /></div><aside className="research-proof" aria-labelledby="research-heading"><span className="section-label">WAS DIE FORSCHUNG ZEIGT</span><h3 id="research-heading">Selbst abrufen hilft beim Behalten.</h3><p>In einem Experiment erinnerten Studierende nach einer Woche im Mittel:</p><dl className="recall-results"><div><dt>Nach wiederholtem Abrufen</dt><dd><strong>61<span>%</span></strong><div className="recall-bar" aria-hidden="true"><i style={{width:'61%'}}/></div></dd></div><div><dt>Nach wiederholtem Lesen</dt><dd><strong>40<span>%</span></strong><div className="recall-bar secondary-bar" aria-hidden="true"><i style={{width:'40%'}}/></div></dd></div></dl><p className="research-context">Gemessen wurde der Anteil erinnerter Textinhalte, Experiment 2 von Roediger &amp; Karpicke (2006). Die Studie verglich Lernmethoden bei Sachtexten. Eine Übersicht über 50 Unterrichtsexperimente fand ebenfalls Vorteile des aktiven Abrufens.</p><div className="research-links"><a className="research-source" href="https://learninglab.psych.purdue.edu/downloads/2006/2006_Roediger_Karpicke_PsychSci.pdf" target="_blank" rel="noreferrer">Originalstudie lesen ↗</a><a className="research-source" href="https://doi.org/10.1007/s10648-021-09595-9" target="_blank" rel="noreferrer">Übersicht zur Unterrichtsforschung ↗</a></div></aside></section>}

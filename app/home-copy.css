@@ -1,0 +1,12 @@
+
+/* Copy sections use the existing typography and spacing. */
+.home-faq { display: block; max-width: 760px; text-align: center; }
+.home-faq .faq-questions { margin: 30px auto 0; text-align: left; }
+.archive-start-note a, .study-tips a { text-decoration: underline; text-underline-offset: 3px; }
+.study-tips { margin-top: 40px; }
+.study-tips h3 { font-size: 19px; margin: 0 0 12px; }
+.study-tips figure { margin: 0; padding: 14px 0; border-top: 1px solid #e6ebe7; }
+.study-tips figcaption { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
+.study-initials { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #e8f1eb; color: #23613f; font-size: 11px; }
+.study-tips blockquote { margin: 9px 0; font-size: 14px; }
+.study-tips p { margin: 0; font-size: 13px; line-height: 1.65; }

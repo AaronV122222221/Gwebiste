@@ -1,23 +1,7 @@
-const questions = [
-  ['Kann ich ohne Upload starten?', 'Ja. Du kannst im Archiv suchen und das Muster ohne Konto öffnen. Mit einem kostenlosen Konto bekommst du 3 Start-Credits. Für jedes neue Dokument brauchst du 1 Credit. Bereits freigeschaltete Klausuren kannst du kostenlos erneut öffnen.'],
-  ['Kostet Altklausuro Geld?', 'Die aktuelle Version ist kostenlos. Du brauchst kein Abo und keine Zahlungsdaten. Jeder freigegebene Upload bringt dir nach Zuordnung zu deinem Konto 5 weitere Credits.'],
-  ['Welche Klausuren darf ich teilen?', 'Bereits geschriebene Aufgaben, für die du alle erforderlichen Veröffentlichungsrechte hast. Entferne Namen, Noten und sonstige persönliche Angaben. Die Moderation prüft deinen Upload vor der Veröffentlichung.'],
-  ['Warum finde ich noch wenig Material?', 'Das Archiv wird gerade aufgebaut. Wenn du nichts Passendes findest, erweitere deine Filter. Falls du eine passende Klausur mit Erlaubnis teilen darfst, kannst du sie auch ohne Konto hochladen.'],
+const questions=[
+ ['Muss ich zuerst eine Klausur hochladen?','Nein. Dein kostenloses Konto startet mit 3 Credits. Ein neu geöffnetes Dokument kostet 1 Credit. Erneutes Öffnen bleibt kostenlos. Gekennzeichnete Muster kannst du ohne Konto und Credits ansehen.'],
+ ['Kann ich Altklausuro kostenlos nutzen?','Ja. In der aktuellen Version brauchst du kein Abo und keine Zahlungsdaten. Du erhältst 5 weitere Credits für jeden freigegebenen Upload. So wächst das Archiv durch die Beiträge der Community.'],
+ ['Welche Klausuren darf ich teilen?','Bereits geschriebene Aufgaben, für die du alle erforderlichen Veröffentlichungsrechte hast. Entferne Namen, Noten und weitere persönliche Angaben. Jeder Upload wird vor der Veröffentlichung geprüft. Die Uploadregeln erklären die Einzelheiten.'],
+ ['Warum finde ich noch wenig Material?','Das Archiv startet gerade und wächst mit freigegebenen Uploads. Gibt es zu deiner Suche noch kein Dokument, kannst du die Filter erweitern oder selbst eine passende Klausur mit Erlaubnis teilen.']
 ];
-
-export default function HomeFaq() {
-  return (
-    <section className="landing-faq landing-shell" aria-labelledby="faq-heading">
-      <h2 id="faq-heading">Häufige Fragen</h2>
-      <div className="landing-faq-questions">
-        {questions.map(([question, answer]) => (
-          <details key={question}>
-            <summary>{question}<span aria-hidden="true">+</span></summary>
-            <p>{answer}</p>
-          </details>
-        ))}
-      </div>
-      <a className="landing-text-link" href="/uploadregeln">Uploadregeln lesen <span aria-hidden="true">↗</span></a>
-    </section>
-  );
-}
+export default function HomeFaq(){return <section className="home-faq" aria-labelledby="faq-heading"><div><h2 id="faq-heading">Häufige Fragen</h2><a href="/uploadregeln">Zu den Uploadregeln ↗</a></div><div className="faq-questions">{questions.map(([question,answer])=><details key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></section>}

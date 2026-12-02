@@ -1,83 +1,53 @@
-import type { Metadata } from 'next';
-import { ArrowUpRight, Check, ChevronRight, FileText } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Search } from 'lucide-react';
 import SiteHeader from './site-header';
+import HowItWorks from './how-it-works';
 import PixelTransition from './pixel-transition';
 import LearningEvidence from './learning-evidence';
-import StudyVoices from './study-voices';
 import HomeFaq from './home-faq';
-import './landing.css';
+import './home-copy.css';
 
-const title = 'Altklausuren fürs Gymnasium in Bayern | Altklausuro';
-const description = 'Alte Schulaufgaben suchen, Aufgabentypen üben und eigene Klausuren teilen. Für Bayerns Gymnasien, kostenlos mit Credits und Upload ohne Anmeldung.';
-
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: '/' },
-  openGraph: { type: 'website', locale: 'de_DE', url: '/', siteName: 'Altklausuro', title, description },
-  twitter: { card: 'summary_large_image', title, description, images: ['/opengraph-image'] },
-};
-
-function ShareButton() {
-  return <a className="landing-share" href="/archiv?upload=1">Klausur teilen <ArrowUpRight size={17} aria-hidden="true" /></a>;
-}
+const subjects = ['Mathematik', 'Deutsch', 'Englisch', 'Biologie'];
 
 export default function Home() {
   return (
     <>
       <SiteHeader />
-      <main className="fresh-home landing">
-        <section className="landing-hero">
-          <div className="landing-shell landing-hero-grid">
-            <div className="landing-hero-copy">
-              <h1>Mit Altklausuren <span>gezielt üben.</span></h1>
-              <p>Altklausuro ist das Klausurarchiv für Bayerns Gymnasien. Finde Schulaufgaben zu deinem Thema, erkenne typische Aufgabentypen und teste, was du schon kannst.</p>
-              <div className="landing-actions">
-                <ShareButton />
-                <a className="landing-text-link" href="/archiv">Im Archiv suchen <ChevronRight size={16} aria-hidden="true" /></a>
-              </div>
-              <p className="landing-reassurance"><Check size={16} aria-hidden="true" /> Kostenlos. Upload ohne Konto, Veröffentlichung nach Prüfung.</p>
+      <main className="fresh-home">
+        <section className="discovery-hero">
+          <PixelTransition />
+          <div className="hero-inner">
+            <h1>Dein Thema.<br />Deine nächste <span>Klausur.</span></h1>
+            <p className="hero-value">Übe mit Altklausuren für Bayerns Gymnasien. Lerne typische Aufgaben kennen und finde heraus, was du vor der nächsten Schulaufgabe noch üben solltest.</p>
+            <form className="discovery-search" action="/archiv" role="search">
+              <Search size={23} aria-hidden="true" />
+              <input name="q" aria-label="Klausuren nach Thema durchsuchen" placeholder="Welches Thema möchtest du üben?" />
+              <button type="submit" aria-label="Passende Klausuren finden"><ArrowRight size={22} aria-hidden="true" /></button>
+            </form>
+            <div className="subject-shortcuts">
+              {subjects.map((subject) => (
+                <a href={'/archiv?fach=' + encodeURIComponent(subject)} key={subject}>{subject}<ArrowUpRight size={13} aria-hidden="true" /></a>
+              ))}
+              <a className="all-subjects" href="/archiv">Alle Fächer<ArrowRight size={14} aria-hidden="true" /></a>
             </div>
-            <figure className="landing-preview">
-              <div className="landing-preview-top">
-                <span><FileText size={17} aria-hidden="true" /> Blick ins Archiv</span>
-                <span className="landing-sample-label">Muster</span>
-              </div>
-              <div className="landing-preview-body">
-                <img src="/muster/01.svg" alt="Erste Seite der Musterklausur mit Platzhaltertext" width={595} height={842} decoding="async" />
-                <div>
-                  <span className="landing-doc-meta">Deutsch · 10. Klasse</span>
-                  <h2>Musterklausur</h2>
-                  <p>So werden Fach, Klasse und PDF im Archiv angezeigt.</p>
-                  <a className="landing-text-link" href="/muster/01.pdf">Muster-PDF öffnen <ArrowUpRight size={15} aria-hidden="true" /></a>
-                </div>
-              </div>
-              <figcaption>Das Archiv startet mit einem Muster. Jede freigegebene Schulaufgabe erweitert die Auswahl.</figcaption>
-            </figure>
+            <div className="hero-share">
+              <a className="primary hero-share-cta" href="/archiv?upload=1">Klausur teilen<ArrowUpRight size={17} aria-hidden="true" /></a>
+              <span>Upload ohne Konto · 5 Credits nach Freigabe und Zuordnung</span>
+            </div>
+            <p className="archive-start-note">Das Archiv wird aufgebaut. <a href="/muster/01.pdf">Kostenloses Muster ansehen</a></p>
           </div>
         </section>
 
         <LearningEvidence />
-        <StudyVoices />
-
-        <section className="landing-how landing-shell" aria-labelledby="how-heading" id="so-gehts">
-          <h2 id="how-heading">So findest du Aufgaben zum Üben</h2>
-          <ol>
-            <li><h3>Passende Klausur suchen</h3><p>Filtere nach Thema, Fach, Klasse und Halbjahr. Mit deinem kostenlosen Konto bekommst du 3 Start-Credits.</p></li>
-            <li><h3>Selbst lösen und speichern</h3><p>Ein neues Dokument kostet 1 Credit. Speichere passende Klausuren und öffne freigeschaltete Dokumente jederzeit kostenlos erneut.</p></li>
-            <li><h3>Eine Klausur weitergeben</h3><p>Teile eine zurückgegebene Klausur mit Erlaubnis. Für einen freigegebenen Upload erhältst du nach Zuordnung zu deinem Konto 5 Credits.</p></li>
-          </ol>
-          <a className="landing-text-link" href="/archiv">Im Archiv suchen <ChevronRight size={16} aria-hidden="true" /></a>
-        </section>
-
+        <HowItWorks />
         <HomeFaq />
 
-        <section className="green-cta landing-end" aria-labelledby="share-heading">
+        <section className="green-cta">
           <PixelTransition direction="to-green" />
-          <h2 id="share-heading">Deine alte Klausur kann der nächsten Klasse helfen.</h2>
-          <p>Teile eine bereits geschriebene Schulaufgabe mit Erlaubnis und ohne Namen oder Noten. Nach Freigabe und Zuordnung bekommst du 5 Credits für weitere Dokumente.</p>
-          <ShareButton />
-          <a className="landing-rules" href="/uploadregeln">Was darf ich teilen?</a>
+          <div className="cta-mini-mark" aria-hidden="true"><span>1</span><ArrowRight size={24} /><span>5</span></div>
+          <h2>Deine alte Klausur.<br />Eine Übung für die nächste Klasse.</h2>
+          <p>Teile eine zurückgegebene Klausur mit Erlaubnis. Andere können damit üben. Nach Freigabe und Zuordnung zu deinem Konto bekommst du 5 Credits.</p>
+          <a className="primary submit-cta" href="/archiv?upload=1"><span>Klausur teilen</span><ArrowUpRight size={18} aria-hidden="true" /></a>
+          <small className="cta-reassurance">Upload ohne Anmeldung. Entferne vorher Namen, Noten und persönliche Angaben.</small>
         </section>
       </main>
     </>
