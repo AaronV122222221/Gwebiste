@@ -13,7 +13,9 @@ export default function LearningEvidence() {
       <div className="exam-proof-lead">
         <header className="exam-proof-intro">
           <h2 id="learning-heading">Übe so, <span>wie du geprüft wirst.</span></h2>
-          <p>Du hast die Hausaufgaben gemacht, deine Hefteinträge gelernt und sogar extra Buchaufgaben gerechnet. Dann sitzt du in der Schulaufgabe und verlierst Zeit, weil die Aufgabe ganz anders aussieht als beim Üben. Mit Altklausuren übst du solche Aufgaben auf Schulaufgabenniveau. Wenn du denselben Aufgabentyp schon mal gelöst hast, erkennst du das Muster auch bei einer neuen Fragestellung und weißt schneller, wie du anfangen kannst.</p>
+          <p>Du hast alle Hausaufgaben gemacht und die Buchaufgaben geübt. Dann kommt in der Klausur eine Aufgabe, wie du sie noch nie gesehen hast. Bis du weißt, wie du anfangen sollst, ist schon Zeit weg.</p>
+          <p>Mit Altklausuren übst du, wie Aufgaben auf Klausurniveau gestellt werden. Hast du einen ähnlichen Aufgabentyp schon gelöst, erkennst du das Muster auch bei einer neuen Fragestellung und findest schneller den passenden Lösungsweg.</p>
+          <a className="exam-proof-cta" href="/archiv">Passende Altklausuren finden</a>
         </header>
         <figure className="exam-proof-meme">
           <img src="https://i.imgflip.com/32alok.jpg" width={620} height={413} loading="lazy" decoding="async" referrerPolicy="no-referrer" alt="Meme über Unterricht, Hausaufgaben und Klausur: Im Unterricht ist 2 plus 2 gefragt. In der Klausur soll man aus einer Aufgabe über Äpfel und einen Zug die Masse der Sonne berechnen." />
@@ -42,7 +44,6 @@ export default function LearningEvidence() {
 
       <div className="exam-proof-bottom">
         <p><strong>Probeklausuren und bessere Noten.</strong> In US-Ingenieurkursen hing die Teilnahme an Probeklausuren mit besseren Prüfungs- und Kursnoten zusammen. Die Studie zeigt einen Zusammenhang. <a href="https://openprairie.sdstate.edu/asee_nmws_2020_pubs/18/">Studie lesen</a></p>
-        <a className="exam-proof-cta" href="/archiv?fach=Mathematik">Mathe-Altklausuren finden</a>
       </div>
       <style>{styles}</style>
     </section>
@@ -96,10 +97,10 @@ const styles = `
   .exam-proof-quote strong { color: var(--proof-ink); font-size: .875rem; }
   .exam-proof-quote small, .exam-proof .exam-proof-note { color: var(--proof-muted); font-size: .8125rem; }
   .exam-proof-out { color: var(--proof-green); flex-shrink: 0; }
-  .exam-proof-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 13px 22px; border-top: 1px solid var(--proof-line); margin-top: 20px; padding-top: 17px; }
+  .exam-proof-bottom { border-top: 1px solid var(--proof-line); margin-top: 20px; padding-top: 17px; }
   .exam-proof-bottom p { max-width: 64ch; font-size: .875rem; }
   .exam-proof-bottom p a { color: var(--proof-green); text-decoration: underline; text-underline-offset: .22em; white-space: nowrap; }
-  .exam-proof .exam-proof-cta { display: inline-flex; align-items: center; min-height: 44px; padding: 9px 16px; border-radius: 99px; background: var(--proof-green); color: white; font-size: .875rem; font-weight: 650; }
+  .exam-proof .exam-proof-cta { display: inline-flex; align-items: center; min-height: 44px; margin-top: 20px; padding: 9px 16px; border-radius: 99px; background: var(--proof-green); color: white; font-size: .875rem; font-weight: 650; }
   @media (max-width: 760px) {
     .exam-proof { width: calc(100% - 36px); }
     .exam-proof-lead { grid-template-columns: minmax(0, 1fr); }
