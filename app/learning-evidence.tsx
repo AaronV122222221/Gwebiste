@@ -13,7 +13,7 @@ export default function LearningEvidence() {
       <div className="exam-proof-lead">
         <header className="exam-proof-intro">
           <h2 id="learning-heading">Übe so, <span>wie du geprüft wirst.</span></h2>
-          <p>Bei den Hausaufgaben weißt du meistens schon, welche Methode dran ist. In der Klausur musst du selbst draufkommen. Mit Altklausuren lernst du, bekannte Aufgabentypen auch dann zu erkennen, wenn die Frage anders gestellt ist. So weißt du schneller, wie du anfangen kannst.</p>
+          <p>Du hast die Hausaufgaben gemacht, deine Hefteinträge gelernt und sogar extra Buchaufgaben gerechnet. Dann sitzt du in der Schulaufgabe und verlierst Zeit, weil die Aufgabe ganz anders aussieht als beim Üben. Mit Altklausuren übst du solche Aufgaben auf Schulaufgabenniveau. Wenn du denselben Aufgabentyp schon mal gelöst hast, erkennst du das Muster auch bei einer neuen Fragestellung und weißt schneller, wie du anfangen kannst.</p>
         </header>
         <figure className="exam-proof-meme">
           <img src="https://i.imgflip.com/32alok.jpg" width={620} height={413} loading="lazy" decoding="async" referrerPolicy="no-referrer" alt="Meme über Unterricht, Hausaufgaben und Klausur: Im Unterricht ist 2 plus 2 gefragt. In der Klausur soll man aus einer Aufgabe über Äpfel und einen Zug die Masse der Sonne berechnen." />
