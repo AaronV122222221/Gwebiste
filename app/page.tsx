@@ -31,9 +31,7 @@ export default function Home() {
             </div>
             <div className="hero-share">
               <a className="primary hero-share-cta" href="/archiv?upload=1">Jetzt Altklausur hochladen<ArrowUpRight size={17} aria-hidden="true" /></a>
-              <span>Upload ohne Konto · 5 Credits nach Freigabe und Zuordnung</span>
             </div>
-            <p className="archive-start-note">Das Archiv wird aufgebaut. <a href="/muster/01.pdf">Kostenloses Muster ansehen</a></p>
           </div>
         </section>
 

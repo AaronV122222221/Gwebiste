@@ -15,7 +15,7 @@ export default function LearningEvidence() {
           <h2 id="learning-heading">In der Klausur zählt <span>der richtige Ansatz.</span></h2>
           <p>Viele kennen das Problem. Du machst sämtliche Hausaufgaben und Buchübungen und stehst in der Klausur trotzdem vor Aufgaben, die du so noch nie gesehen hast. Die Folge sind Zeitnot oder ein Blackout.</p>
           <p>Genau hier hilft <strong>Pattern Recognition (Mustererkennung)</strong>. Wenn du einen Aufgabentyp bereits kennst, kannst du den passenden Lösungsweg in der Prüfung schneller abrufen. Schulbücher und Hausaufgaben bilden das Prüfungsniveau oft nur teilweise ab. Genau dann fehlt dir diese Erfahrung.</p>
-          <p>Altklausuren schließen diese Lücke. Deshalb empfehlen Lernexperten sie als wirksame Vorbereitung auf gute Noten. Auch Studien zu Übungstests zeigen Vorteile für die Prüfungsleistung.</p>
+          <p>Altklausuren schließen diese Lücke. Deshalb empfehlen Lernexperten sie als wirksame Vorbereitung auf gute Noten.</p>
           <a className="exam-proof-cta" href="/archiv">Passende Altklausuren finden</a>
         </header>
         <figure className="exam-proof-meme">
@@ -43,9 +43,6 @@ export default function LearningEvidence() {
         <p className="exam-proof-note">Englische Aussagen sind ins Deutsche übersetzt.</p>
       </section>
 
-      <div className="exam-proof-bottom">
-        <p><strong>Probeklausuren und bessere Noten.</strong> In US-Ingenieurkursen hing die Teilnahme an Probeklausuren mit besseren Prüfungs- und Kursnoten zusammen. Die Studie zeigt einen Zusammenhang. <a href="https://openprairie.sdstate.edu/asee_nmws_2020_pubs/18/">Studie lesen</a></p>
-      </div>
       <style>{styles}</style>
     </section>
   );
@@ -98,9 +95,6 @@ const styles = `
   .exam-proof-quote strong { color: var(--proof-ink); font-size: .875rem; }
   .exam-proof-quote small, .exam-proof .exam-proof-note { color: var(--proof-muted); font-size: .8125rem; }
   .exam-proof-out { color: var(--proof-green); flex-shrink: 0; }
-  .exam-proof-bottom { border-top: 1px solid var(--proof-line); margin-top: 20px; padding-top: 17px; }
-  .exam-proof-bottom p { max-width: 64ch; font-size: .875rem; }
-  .exam-proof-bottom p a { color: var(--proof-green); text-decoration: underline; text-underline-offset: .22em; white-space: nowrap; }
   .exam-proof .exam-proof-cta { display: inline-flex; align-items: center; min-height: 44px; margin-top: 20px; padding: 9px 16px; border-radius: 99px; background: var(--proof-green); color: white; font-size: .875rem; font-weight: 650; }
   @media (max-width: 760px) {
     .exam-proof { width: calc(100% - 36px); }
