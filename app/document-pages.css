@@ -1,11 +1,17 @@
 .site-footer-wrap {
-  background: #176444;
+  background-color:#0e7550;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' viewBox='0 0 6 6'%3E%3Cpath d='M0 6V0H6' fill='none' stroke='white' stroke-opacity='.035' stroke-width='.35'/%3E%3C/svg%3E");
+  background-size:6px 6px;
   color: #fff;
+}
+@media (max-width: 760px) {
+  .site-footer-wrap { background-size: 4px 4px; }
 }
 .site-footer-wrap .site-footer {
   border-top: 0;
+  color: #fff;
 }
-.site-footer-wrap .site-footer :is(.wordmark,p,small) {
+.site-footer-wrap .site-footer :is(a, p, small) {
   color: #fff;
 }
 .site-footer-wrap .site-footer nav a:hover {
