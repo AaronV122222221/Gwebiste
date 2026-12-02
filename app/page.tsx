@@ -16,11 +16,11 @@ export default function Home() {
         <section className="discovery-hero">
           <PixelTransition />
           <div className="hero-inner">
-            <h1>Dein Thema.<br />Deine nächste <span>Klausur.</span></h1>
-            <p className="hero-value">Übe mit Altklausuren für Bayerns Gymnasien. Lerne typische Aufgaben kennen und finde heraus, was du vor der nächsten Schulaufgabe noch üben solltest.</p>
+            <h1>Lern, was wirklich<br /> <span>abgefragt wird.</span></h1>
+            <p className="hero-value">Finde echte Altklausuren aus bayerischen Gymnasien, passend zu deinem Fach und Jahrgang. Entdecke typische Aufgabentypen und konzentriere deine Lernzeit auf das, was in Schulaufgaben gefragt ist.</p>
             <form className="discovery-search" action="/archiv" role="search">
               <Search size={23} aria-hidden="true" />
-              <input name="q" aria-label="Klausuren nach Thema durchsuchen" placeholder="Welches Thema möchtest du üben?" />
+              <input name="q" aria-label="Klausuren nach Fach, Jahrgang oder Thema durchsuchen" placeholder="Suche nach Fach, Jahrgang oder Thema …" />
               <button type="submit" aria-label="Passende Klausuren finden"><ArrowRight size={22} aria-hidden="true" /></button>
             </form>
             <div className="subject-shortcuts">
