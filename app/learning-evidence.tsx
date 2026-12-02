@@ -10,35 +10,19 @@ const videos = [
 export default function LearningEvidence() {
   return (
     <section className="exam-proof" aria-labelledby="learning-heading">
-      <header className="exam-proof-intro">
-        <h2 id="learning-heading">Erkenne das Muster.<br /><span>Finde den Lösungsweg.</span></h2>
-        <p>Mit Altklausuren übst du auf Klausurniveau. Du erkennst wiederkehrende Aufgabentypen, findest schneller den passenden Ansatz und merkst beim Korrigieren, welche Fehler du noch gezielt üben solltest.</p>
-      </header>
-
-      <div className="exam-proof-comparison">
+      <div className="exam-proof-lead">
+        <header className="exam-proof-intro">
+          <h2 id="learning-heading">Übe so, <span>wie du geprüft wirst.</span></h2>
+          <p>Mit Altklausuren siehst du, wie Aufgaben in deiner Jahrgangsstufe gestellt werden. Du übst, den passenden Ansatz selbst zu finden und aus deinen Fehlern zu lernen.</p>
+        </header>
         <figure className="exam-proof-meme">
-          <div className="exam-proof-meme-image">
-            <img src="https://i.imgflip.com/32alok.jpg" width={620} height={413} loading="lazy" decoding="async" referrerPolicy="no-referrer" alt="Meme über steigende Schwierigkeit: Im Unterricht rechnest du 2 + 2. In der Klausur sollst du aus einer Aufgabe über Äpfel und einen Zug die Masse der Sonne berechnen." />
-          </div>
-          <figcaption><a href="https://imgflip.com/i/32alok">Original-Meme auf Imgflip <ArrowUpRight size={13} aria-hidden="true" /></a></figcaption>
+          <img src="https://i.imgflip.com/40b9nt.jpg" loading="lazy" decoding="async" referrerPolicy="no-referrer" alt="Math-Lady-Meme: Der Lehrer sagt, der Test werde leicht. Darunter schaut eine Frau ratlos auf viele Formeln." />
+          <figcaption><a href="https://imgflip.com/i/40b9nt">Original-Meme auf Imgflip <ArrowUpRight size={13} aria-hidden="true" /></a></figcaption>
         </figure>
-
-        <div className="exam-proof-example">
-          <p className="exam-proof-label">Beispielaufgabe · Mathematik</p>
-          <h3>Nach dem Üben auf Klausurniveau</h3>
-          <p>Ein Rechteck hat 48&nbsp;m² Fläche. Es ist 2&nbsp;m länger als breit. Berechne die Seitenlängen.</p>
-          <div className="exam-proof-work">
-            <p>Breite <var>x</var>, Länge <var>x</var> + 2</p>
-            <p><mark><var>x</var>(<var>x</var> + 2) = 48</mark></p>
-            <p>(<var>x</var> − 6)(<var>x</var> + 8) = 0</p>
-            <p className="exam-proof-check"><var>x</var> = 6, da die Breite positiv sein muss. Also 6&nbsp;m × 8&nbsp;m = 48&nbsp;m².</p>
-          </div>
-          <p className="exam-proof-score"><strong>3/3 Beispielpunkte</strong> <span>Ansatz, Rechenweg, Ergebnis</span></p>
-        </div>
       </div>
 
       <section className="exam-proof-voices" aria-labelledby="exam-proof-voices">
-        <h3 id="exam-proof-voices">Lerntipps aus vier Videos</h3>
+        <h3 id="exam-proof-voices">Zitate von Lern-YouTubern</h3>
         <div className="exam-proof-quotes">
           {videos.map(({ name, topic, id, seconds, time, quote }) => (
             <figure className="exam-proof-quote" key={id}>
@@ -79,54 +63,28 @@ const styles = `
   .exam-proof :is(h2,h3,p,blockquote,figure) { margin: 0; }
   .exam-proof p { color: var(--proof-muted); line-height: 1.6; }
   .exam-proof a:focus-visible { outline: 2px solid var(--proof-green); outline-offset: 4px; }
-  .exam-proof-intro { margin: 0 auto clamp(28px, 5vw, 56px); text-align: center; }
+  .exam-proof-lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    gap: clamp(24px, 6vw, 88px);
+    align-items: center;
+  }
   .exam-proof-intro h2 {
+    margin: 0;
     font-family: var(--font-display), Manrope, system-ui, sans-serif;
-    font-size: clamp(37px, 6vw, 76px);
+    font-size: clamp(37px, 5.2vw, 68px);
     font-weight: 580;
     letter-spacing: -.06em;
-    line-height: 1.01;
+    line-height: 1.04;
+    text-wrap: balance;
   }
   .exam-proof-intro h2 span { color: var(--proof-green); }
-  .exam-proof-intro p { width: min(100%, 56ch); margin: 17px auto 0; font-size: clamp(1rem, 1.5vw, 1.125rem); }
-  .exam-proof-comparison {
-    display: grid;
-    grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr);
-    gap: clamp(18px, 3vw, 34px);
-    align-items: start;
-  }
-  .exam-proof-meme-image { aspect-ratio: 620 / 413; overflow: hidden; border-radius: 17px; background: #e8eee9; }
-  .exam-proof-meme img { display: block; width: 100%; height: auto; }
-  .exam-proof-meme figcaption { margin-top: 9px; font-size: .8125rem; color: var(--proof-muted); }
+  .exam-proof-intro p { max-width: 46ch; margin-top: 16px; font-size: clamp(1rem, 1.5vw, 1.125rem); }
+  .exam-proof-meme { width: min(100%, 340px); justify-self: center; }
+  .exam-proof-meme img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .exam-proof-meme figcaption { margin-top: 8px; font-size: .8125rem; color: var(--proof-muted); }
   .exam-proof-meme figcaption a { display: inline-flex; min-height: 28px; align-items: center; gap: 5px; }
   .exam-proof a:hover { text-decoration: underline; text-underline-offset: .22em; }
-  .exam-proof-example {
-    padding: clamp(19px, 3.25vw, 38px);
-    border: 1px solid var(--proof-line);
-    border-radius: 17px;
-    background: #f5faf6;
-  }
-  .exam-proof .exam-proof-label { font-size: .875rem; color: var(--proof-green); font-weight: 650; }
-  .exam-proof-example h3 { margin: 8px 0 12px; font-size: clamp(1.25rem, 2.35vw, 1.9rem); letter-spacing: -.045em; line-height: 1.12; }
-  .exam-proof-work { margin-top: 19px; padding-top: 14px; border-top: 1px solid var(--proof-line); }
-  .exam-proof-work p { color: var(--proof-ink); }
-  .exam-proof-work p + p { margin-top: 3px; }
-  .exam-proof-work .exam-proof-check { margin-top: 7px; }
-  .exam-proof-work mark {
-    color: inherit;
-    padding: 1px 5px;
-    border-radius: 3px;
-    background: linear-gradient(#d7ebdc,#d7ebdc) left / 100% 100% no-repeat;
-  }
-  .exam-proof .exam-proof-score {
-    display: flex;
-    gap: 3px 11px;
-    flex-wrap: wrap;
-    align-items: baseline;
-    margin-top: 15px;
-    font-size: .875rem;
-  }
-  .exam-proof-score strong { color: var(--proof-green); }
   .exam-proof-voices { margin-top: clamp(38px, 6vw, 75px); }
   .exam-proof-voices h3 { font-size: clamp(1.3rem, 2.15vw, 1.7rem); letter-spacing: -.04em; }
   .exam-proof-quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 34px; margin-top: 12px; }
@@ -144,21 +102,11 @@ const styles = `
   .exam-proof .exam-proof-cta { display: inline-flex; align-items: center; min-height: 44px; padding: 9px 16px; border-radius: 99px; background: var(--proof-green); color: white; font-size: .875rem; font-weight: 650; }
   @media (max-width: 760px) {
     .exam-proof { width: calc(100% - 36px); }
-    .exam-proof-intro { text-align: left; }
-    .exam-proof-intro p { margin-inline: 0; }
-    .exam-proof-comparison { grid-template-columns: minmax(0, 1fr); }
+    .exam-proof-lead { grid-template-columns: minmax(0, 1fr); }
+    .exam-proof-meme { justify-self: start; }
   }
   @media (max-width: 520px) {
     .exam-proof-quotes { grid-template-columns: minmax(0, 1fr); }
   }
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .exam-proof-work mark {
-        animation: exam-proof-highlight linear both;
-        animation-timeline: view();
-        animation-range: entry 0% cover 28%;
-      }
-    }
-  }
-  @keyframes exam-proof-highlight { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+
 `;
