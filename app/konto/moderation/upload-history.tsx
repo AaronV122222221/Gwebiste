@@ -32,6 +32,7 @@ function csvCell(value: string | null) {
 }
 
 export default function UploadHistory({version}: {version: number}) {
+  const [expanded, setExpanded] = useState(false);
   const [rows, setRows] = useState<Upload[]>([]);
   const [cursors, setCursors] = useState<(Upload | null)[]>([null]);
   const [loading, setLoading] = useState(true);
@@ -42,6 +43,7 @@ export default function UploadHistory({version}: {version: number}) {
   const cursor = cursors[cursors.length - 1];
 
   useEffect(() => {
+    if (!expanded) return;
     let active = true;
     setLoading(true);
     setError('');
@@ -51,7 +53,7 @@ export default function UploadHistory({version}: {version: number}) {
       if (active) {setRows([]); setError('Die Upload-Historie konnte nicht geladen werden.');}
     }).finally(() => {if (active) setLoading(false);});
     return () => {active = false;};
-  }, [cursor, version]);
+  }, [expanded, cursor, version]);
 
   async function showFile(row: Upload, proof: boolean) {
     if (!db || opening) return;
@@ -104,19 +106,21 @@ export default function UploadHistory({version}: {version: number}) {
     } finally {setExporting(false);}
   }
 
-  return <section aria-labelledby="upload-history-heading">
-    <h2 id="upload-history-heading">Alle Uploads</h2>
-    <button className="secondary" disabled={exporting || loading} onClick={() => void exportCsv()}>{exporting ? 'Export wird erstellt …' : 'Alle als CSV exportieren'}</button>
+  return <details className="moderation-reports upload-history" onToggle={event => setExpanded(event.currentTarget.open)}>
+    <summary>Alle Uploads</summary>
+    <div className="upload-history-toolbar">
+    <button className="secondary" disabled={exporting || loading} onClick={() => void exportCsv()}>{exporting ? 'Export läuft …' : 'CSV exportieren'}</button>
+    </div>
     {error && <p role="alert">{error}</p>}
     {loading ? <p role="status">Uploads werden geladen.</p> : rows.length ? <div className="moderation-table-scroll"><table>
       <thead><tr><th scope="col">Dokument</th><th scope="col">Nutzername</th><th scope="col">E-Mail</th><th scope="col">Upload-Datum</th><th scope="col">Status</th><th scope="col">Freigabe</th></tr></thead>
       <tbody>{rows.slice(0,pageSize).map(row => <tr key={row.id}>
-        <th scope="row">{row.title}{(row.document_path || row.has_text) && <><br/><button className="secondary" disabled={opening} onClick={() => void showFile(row,false)}>Dokument ansehen</button></>}</th>
+        <th scope="row">{row.title}{(row.document_path || row.has_text) && <><br/><button className="secondary" disabled={opening} onClick={() => void showFile(row,false)}>Ansehen</button></>}</th>
         <td>{row.uploader_name ?? '–'}</td>
         <td>{row.uploader_email ?? '–'}</td>
         <td>{new Date(row.uploaded_at).toLocaleString('de-DE',{timeZone:'Europe/Berlin'})}</td>
         <td>{statusLabels[row.upload_status] ?? row.upload_status}</td>
-        <td>{row.proof_path ? <button className="secondary" disabled={opening} onClick={() => void showFile(row,true)}>Freigabe ansehen</button> : 'Kein Beleg'}</td>
+        <td>{row.proof_path ? <button className="secondary" disabled={opening} onClick={() => void showFile(row,true)}>Beleg öffnen</button> : 'Kein Beleg'}</td>
       </tr>)}</tbody>
     </table></div> : !error && <p>Keine Uploads vorhanden.</p>}
     {!loading && (cursors.length > 1 || rows.length > pageSize) && <p className="moderation-actions">
@@ -129,5 +133,5 @@ export default function UploadHistory({version}: {version: number}) {
       {preview.text && <pre className="document-text">{preview.text}</pre>}
       <button className="secondary" onClick={() => setPreview(null)}>Schließen</button>
     </section>}
-  </section>;
+  </details>;
 }
