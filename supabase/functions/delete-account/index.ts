@@ -21,7 +21,7 @@ Deno.serve(async(req:Request)=>{
    if(paths.length){const removed=await admin.storage.from('exams').remove(paths);if(removed.error)throw removed.error}
    if((docs.data?.length||0)<100)break;
   }
-  for(const bucket of ['avatars','exams']){
+  for(const bucket of ['avatars','exams','upload-permissions']){
    for(;;){const list=await admin.storage.from(bucket).list(user.id,{limit:100});if(list.error)throw list.error;if(!list.data?.length)break;const paths=list.data.map(f=>user.id+'/'+f.name);const removed=await admin.storage.from(bucket).remove(paths);if(removed.error)throw removed.error}
   }
   const signed=await admin.auth.admin.signOut(token,'global');if(signed.error)throw signed.error;

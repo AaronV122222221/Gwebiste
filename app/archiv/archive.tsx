@@ -4,7 +4,7 @@ import {supabase as db} from '../../lib/supabase';
 import SiteHeader from '../site-header';
 import AuthPanel from '../auth-panel';
 import {LegalContent} from '../legal-content';
-import {claimGuestUploads,rememberGuestUpload} from '../../lib/guest-uploads';
+import {claimGuestUploads} from '../../lib/guest-uploads';
 // @ts-ignore shared pure module
 import {safeAuthPath} from '../../lib/auth-path.mjs';
 import {BookOpen,Search,Upload,FileText,Check,ShieldCheck,Layers,SlidersHorizontal,X,Plus,LogOut,Bookmark,CheckCircle2,CalendarDays,ArrowUpRight,Heart,Star} from 'lucide-react';
@@ -18,7 +18,6 @@ export default function Archive({savedOnly=false, documentId}:{savedOnly?:boolea
  const [reportId,setReportId]=useState('');
  const [reportInput,setReportInput]=useState<string|null>(null);
  const [reportStatus,setReportStatus]=useState('');
- const [guestCode,setGuestCode]=useState('');
  const [feedback,setFeedback]=useState<{liked:boolean;rating:number;likes:number;count:number;average:number|null}>({liked:false,rating:0,likes:0,count:0,average:null}),[hoverRating,setHoverRating]=useState(0);
  const [googleReady,setGoogleReady]=useState(false),[previewUrl,setPreviewUrl]=useState(''),[materialType,setMaterialType]=useState(''),[sort,setSort]=useState('newest'),[docs,setDocs]=useState<Doc[]>([]),[query,setQuery]=useState(''),[grade,setGrade]=useState(''),[semester,setSemester]=useState(''),[subject,setSubject]=useState(''),[solutions,setSolutions]=useState(false),[modal,setModal]=useState(''),[active,setActive]=useState<Doc|null>(null),[user,setUser]=useState<any>(null),[credits,setCredits]=useState(0),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false),[mine,setMine]=useState<Doc[]>([]),[saved,setSaved]=useState<string[]>([]),[onlySaved,setOnlySaved]=useState(savedOnly),[signup,setSignup]=useState(false),[unlocks,setUnlocks]=useState<string[]>([]);
  async function refresh(){if(!db){setCatalogState('error');return;} const [catalog,likeTotals]=await Promise.all([db.rpc('list_catalog'),db.rpc('catalog_likes')]);const {data,error}=catalog;if(error){setCatalogState('error');setNotice('Archiv konnte nicht geladen werden: '+error.message);}else{setCatalogState('ready');const counts=new Map<string,number>((likeTotals.data||[]).map((v:any):[string,number]=>[v.document_id,Number(v.like_count)]));setDocs((data||[]).map((d:Doc)=>({...d,like_count:counts.get(d.id)||0})));if(likeTotals.error)setNotice('Like-Zahlen konnten gerade nicht geladen werden.');}const {data:{user:u}}=await db.auth.getUser();setUser(u);if(u){await claimGuestUploads(db);const {data:knownUnlocks}=await db.from('unlocks').select('document_id').eq('user_id',u.id);setUnlocks((knownUnlocks||[]).map((v:any)=>v.document_id));const target=sessionStorage.getItem('kp-auth-return');if(target){sessionStorage.removeItem('kp-auth-return');window.location.replace(safeAuthPath(target));return;}const {data:cloudSaved,error:savedError}=await db.from('saved_documents').select('document_id').eq('user_id',u.id);if(!savedError)setSaved((cloudSaved||[]).map((s:any)=>s.document_id));const {data:p}=await db.from('profiles').select('credits').eq('id',u.id).single();setCredits(p?.credits||0);const {data:m}=await db.rpc('my_submissions');setMine(m||[]);}else{setUnlocks([]);setCredits(0);setMine([]);}}
@@ -29,39 +28,54 @@ export default function Archive({savedOnly=false, documentId}:{savedOnly?:boolea
  async function bookmark(id:string){const before=saved;const next=saved.includes(id)?saved.filter(s=>s!==id):[...saved,id];setSaved(next);if(db&&user){const result=saved.includes(id)?await db.from('saved_documents').delete().eq('user_id',user.id).eq('document_id',id):await db.from('saved_documents').insert({user_id:user.id,document_id:id});if(result.error){setSaved(before);setNotice('Speichern fehlgeschlagen. Bitte erneut versuchen.');}}else{try{localStorage.setItem('kp-saved',JSON.stringify(next))}catch{setNotice('Merkliste konnte nicht gespeichert werden.')}}}
  async function loadFeedback(d:Doc){if(!db||!user)return;setHoverRating(0);const [mine,summary]=await Promise.all([db.from('document_feedback').select('liked,rating').eq('user_id',user.id).eq('document_id',d.id).maybeSingle(),db.rpc('feedback_summary',{doc_id:d.id})]);const totals=summary.data?.[0];setFeedback({liked:!!mine.data?.liked,rating:mine.data?.rating||0,likes:Number(totals?.likes||0),count:Number(totals?.rating_count||0),average:totals?.rating_average==null?null:Number(totals.rating_average)});}
  async function saveFeedback(liked:boolean,rating:number){if(!db||!user||!active){if(documentId)window.location.assign('/anmelden?next='+encodeURIComponent('/archiv/'+documentId));else setModal('auth');return;}const before=feedback;setFeedback({...feedback,liked,rating,likes:feedback.likes+(liked===feedback.liked?0:liked?1:-1)});const {error}=await db.from('document_feedback').upsert({user_id:user.id,document_id:active.id,liked,rating:rating||null,updated_at:new Date().toISOString()},{onConflict:'user_id,document_id'});if(error){setFeedback(before);setNotice('Bewertung konnte nicht gespeichert werden: '+error.message);return;}await loadFeedback(active);await refresh();}
- async function open(d:Doc){setBusy(true);try{if(d.is_sample&&d.sample_url?.startsWith('https://midavate.com/muster/')){setActive(d);setPreviewUrl(d.sample_url);setFeedback({liked:false,rating:0,likes:0,count:0,average:null});await loadFeedback(d);return;}if(!db){setNotice('Archiv derzeit nicht verfügbar.');return;}if(!user){window.location.assign('/anmelden?next='+encodeURIComponent('/archiv/'+d.id));return;}const {data,error}=await db.rpc('unlock_document',{doc_id:d.id});if(error)throw error;setActive({...d,text:data.content,file_path:data.file_path});setPreviewUrl('');if(data.file_path){const signed=await db.storage.from('exams').createSignedUrl(data.file_path,600);if(signed.error){setNotice('PDF konnte nicht geladen werden. Öffne die Datei erneut.');}else{setPreviewUrl(signed.data.signedUrl)}}setFeedback({liked:false,rating:0,likes:0,count:0,average:null});await loadFeedback(d);await refresh();window.dispatchEvent(new Event('profile-updated'));}catch(e:any){setNotice(e.message)}finally{setBusy(false)}}
+ async function open(d:Doc){setBusy(true);try{if(d.is_sample&&d.sample_url?.startsWith('https://midavate.com/muster/')){setActive(d);setPreviewUrl(d.sample_url);setFeedback({liked:false,rating:0,likes:0,count:0,average:null});await loadFeedback(d);return;}if(!db){setNotice('Archiv derzeit nicht verfügbar.');return;}if(!user){window.location.assign('/anmelden?next='+encodeURIComponent('/archiv/'+d.id));return;}const {data,error}=await db.rpc('unlock_document',{doc_id:d.id});if(error)throw error;setActive({...d,text:data.content,file_path:data.file_path});setPreviewUrl('');if(data.file_path){const signed=await db.storage.from('exams').createSignedUrl(data.file_path,60);if(signed.error){setNotice('PDF konnte nicht geladen werden. Öffne die Datei erneut.');}else{setPreviewUrl(signed.data.signedUrl)}}setFeedback({liked:false,rating:0,likes:0,count:0,average:null});await loadFeedback(d);await refresh();window.dispatchEvent(new Event('profile-updated'));}catch(e:any){setNotice(e.message)}finally{setBusy(false)}}
  async function googleLogin(){if(!db)return;setBusy(true);const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin+'/archiv'}});if(error){setNotice(error.message);setBusy(false)}}
  async function auth(e:React.FormEvent<HTMLFormElement>){e.preventDefault();if(!db){setNotice('Anmeldung wird nach Verbindung mit Supabase verfügbar. Bitte später erneut versuchen.');return;}setBusy(true);const f=new FormData(e.currentTarget);const args={email:String(f.get('email')),password:String(f.get('password'))};const {error}=signup?await db.auth.signUp({...args,options:{emailRedirectTo:window.location.origin+'/archiv'}}):await db.auth.signInWithPassword(args);setBusy(false);if(error)setNotice(error.message);else{setModal(!signup&&new URLSearchParams(window.location.search).has('upload')?'upload':'');setNotice(signup?'Konto angelegt. Bestätige gegebenenfalls die E-Mail zur Anmeldung.':'Du bist angemeldet.');refresh();}}
- async function upload(e:React.FormEvent<HTMLFormElement>){
- e.preventDefault();if(!db){setNotice('Upload gerade nicht erreichbar. Bitte später erneut versuchen.');return;}
- setBusy(true);let path='';
- try{
-  const f=new FormData(e.currentTarget),file=f.get('file') as File;
-  const content=String(f.get('content')||'').trim();
-  if(!file?.size&&!content)throw Error('Bitte eine PDF-/TXT-Datei auswählen oder einen Aufgabentext eingeben.');
-  if(file?.size){
-   if(file.size>10*1024*1024)throw Error('Maximal 10 MB pro Datei.');
-   if(!/\.(pdf|txt)$/i.test(file.name))throw Error('Nur PDF oder TXT erlaubt.');
-   const head=new TextDecoder().decode(await file.slice(0,5).arrayBuffer());
-   if(/\.pdf$/i.test(file.name)&&head!=='%PDF-')throw Error('Die Datei ist keine gültige PDF.');
+ async function upload(e:React.FormEvent<HTMLFormElement>) {
+  e.preventDefault();
+  if (!db || !user || busy) return;
+  const form = new FormData(e.currentTarget);
+  const pdf = form.get('file');
+  const proof = form.get('proof');
+  const extensions: Record<string,string> = {'application/pdf':'pdf','image/jpeg':'jpg','image/png':'png','image/webp':'webp'};
+  const proofExtension = proof instanceof File ? extensions[proof.type] : undefined;
+  if (!(pdf instanceof File) || pdf.type !== 'application/pdf' || !pdf.size || pdf.size > 10485760) {
+   setNotice('Wähle die bereinigte Klausur als PDF mit maximal 10 MB.');return;
   }
-  if(!user){
-   const token=crypto.randomUUID()+crypto.randomUUID();
-   const persisted=rememberGuestUpload(token);
-   f.set('claim_token',token);
-   const result=await db.functions.invoke('guest-upload',{body:f});
-   if(result.error){let message='Gast-Upload fehlgeschlagen. Bitte erneut versuchen.';if(result.error.context?.json){try{message=(await result.error.context.json()).error||message}catch{}}throw Error(message)}
-   if(!result.data?.submitted)throw Error('Die Einreichung wurde nicht bestätigt.');
-   setGuestCode(persisted?'':token);setModal('guest-receipt');await refresh();return;
+  if (!(proof instanceof File) || !proofExtension || !proof.size || proof.size > 10485760) {
+   setNotice('Wähle die unterschriebene Freigabe als PDF, JPG, PNG oder WebP mit maximal 10 MB.');return;
   }
-  if(file?.size){
-   path=user.id+'/'+crypto.randomUUID()+'.'+(/\.pdf$/i.test(file.name)?'pdf':'txt');
-   const result=await db.storage.from('exams').upload(path,file,{contentType:path.endsWith('pdf')?'application/pdf':'text/plain',upsert:false});if(result.error)throw result.error;
+  setBusy(true);
+  setNotice('');
+  const id = crypto.randomUUID();
+  const base = user.id + '/' + id;
+  const pdfPath = base + '.pdf';
+  const proofPath = base + '.' + proofExtension;
+  try {
+   const header = new TextDecoder().decode(await pdf.slice(0,5).arrayBuffer());
+   if (header !== '%PDF-') throw Error('Die Klausurdatei ist keine gültige PDF.');
+   const uploaded = await db.storage.from('exams').upload(pdfPath,pdf,{contentType:'application/pdf',upsert:false});
+   if (uploaded.error) throw uploaded.error;
+   const uploadedProof = await db.storage.from('upload-permissions').upload(proofPath,proof,{contentType:proof.type,upsert:false});
+   if (uploadedProof.error) throw uploadedProof.error;
+   const result = await db.rpc('submit_licensed_upload',{
+    upload_id:id,upload_title:form.get('title'),upload_grade:Number(form.get('grade')),
+    upload_semester:Number(form.get('semester')),upload_subject:form.get('subject'),upload_topic:form.get('topic'),
+    upload_material_type:form.get('material_type'),upload_has_solution:form.has('solution'),
+    permission_path:proofPath,permission_grantor:form.get('grantor'),permission_grantor_role:form.get('grantor_role'),
+    permission_until:form.get('valid_through'),permission_confirmed:form.has('consent')
+   });
+   if (result.error) throw result.error;
+  } catch (error) {
+   await Promise.allSettled([db.storage.from('exams').remove([pdfPath]),db.storage.from('upload-permissions').remove([proofPath])]);
+   setNotice(typeof error === 'object' && error && 'message' in error ? String(error.message) : 'Upload fehlgeschlagen.');
+   setBusy(false);
+   return;
   }
-  const result=await db.from('documents').insert({title:f.get('title'),grade:Number(f.get('grade')),semester:Number(f.get('semester')),subject:f.get('subject'),topic:f.get('topic'),content:content||null,file_path:path||null,format:path.endsWith('pdf')?'PDF':'Text',material_type:f.get('material_type'),has_solution:f.get('solution')==='on',owner_id:user.id,rights_note:f.get('rights'),status:'pending'});
-  if(result.error)throw result.error;
-  setModal('');setNotice('Eingereicht. Nach Freigabe erhältst du 5 Credits.');await refresh();
- }catch(e:any){if(path)await db.storage.from('exams').remove([path]);setNotice(e.message||'Upload fehlgeschlagen.')}finally{setBusy(false)}
+  setModal('');
+  setNotice('Eingereicht. Nach Freigabe erhältst du 5 Credits.');
+  setBusy(false);
+  void refresh().catch(() => {});
  }
  async function fileOpen(d:Doc){if(d.is_sample&&d.sample_url?.startsWith('https://midavate.com/muster/')){window.open(d.sample_url,'_blank','noopener,noreferrer');return;}if(!db||!d.file_path)return;const {data,error}=await db.storage.from('exams').createSignedUrl(d.file_path,60);if(error)setNotice(error.message);else window.open(data.signedUrl,'_blank','noopener,noreferrer');}
  async function report(e:React.FormEvent<HTMLFormElement>){
@@ -124,8 +138,26 @@ export default function Archive({savedOnly=false, documentId}:{savedOnly?:boolea
  {notice&&<div className="toast" role="status">{notice}<button aria-label="Hinweis schließen" onClick={()=>setNotice('')}><X size={16}/></button></div>}
  {modal&&<div className="modal-backdrop" onClick={()=>{setModal('');setActive(null)}}><section className="modal" role="dialog" aria-modal="true" aria-label="Altklausuro Dialog" onClick={e=>e.stopPropagation()} onKeyDown={e=>{if(e.key==='Escape')setModal('')}}><button autoFocus className="close" aria-label="Dialog schließen" onClick={()=>setModal('')}><X/></button>
 {modal==='auth'&&<AuthPanel returnTo={new URLSearchParams(window.location.search).has('upload')?'/archiv?upload=1':'/archiv'}/>}
- {modal==='upload'&&<><span className="eyebrow">TEILEN BRINGT WEITER</span><h2>Deine letzte Klausur hilft dir bei deiner nächsten.</h2><p>Teile bereits geschriebene Klausuren mit anderen Schülern und sammle 5 Credits pro freigegebenem Upload, um weitere Altklausuren freizuschalten.</p><p>Teile nur Aufgaben mit Veröffentlichungsrechten und entferne vorher persönliche Angaben.</p><div className="upload-credit-note"><b>Ohne Anmeldung hochladen.</b><p>Zum Ansehen fremder Klausuren brauchst du ein Konto und Credits. Du erhältst 3 Credits zum Start. Ein neues Dokument kostet 1 Credit; erneutes Öffnen ist kostenlos.</p>{!user&&<small>Dein Gast-Upload wird nach der Anmeldung auf diesem Gerät deinem Konto zugeordnet. Bis zu 3 Gast-Uploads pro Tag.</small>}</div><form onSubmit={upload}><label>Titel<input required maxLength={140} name="title" placeholder="z. B. Integralrechnung – Flächen berechnen"/></label><div className="form-grid"><label>Jahrgangsstufe<select name="grade">{Array.from({length:9},(_,i)=>i+5).map(n=><option key={n} value={n}>{n>=12?'Q'+n:n+'. Klasse'}</option>)}</select></label><label>Halbjahr<select name="semester"><option value="1">1. Halbjahr</option><option value="2">2. Halbjahr</option></select></label></div><label>Materialart<select name="material_type"><option value="Schulaufgabe">Klausur / Schulaufgabe</option><option value="Kurzarbeit">Kurzarbeit</option><option value="Ex">Ex / Stegreifaufgabe</option></select></label><label>Fach<select name="subject">{subjects.map((s:string)=><option key={s}>{s}</option>)}</select></label><label>Thema<input name="topic" required maxLength={140}/></label><label className="file-drop"><Upload/> PDF oder TXT auswählen · maximal 10 MB<input name="file" type="file" accept=".pdf,.txt"/></label><label>Oder Aufgabentext eingeben<textarea name="content" rows={5} maxLength={50000} placeholder="Aufgaben und optional Lösungen …"/></label><label className="checkbox"><input type="checkbox" name="solution"/> Lösung enthalten</label><label>Nachweis der Veröffentlichungsrechte<textarea required minLength={20} maxLength={4000} name="rights" placeholder="Wer hat die Aufgaben erstellt? Welche Freigabe liegt vor, einschließlich enthaltener Texte/Bilder und späterer kommerzieller Nutzung? Keine privaten Kontaktdaten eintragen."/></label><label className="checkbox"><input required type="checkbox" name="consent"/> Ich habe die Uploadregeln gelesen, personenbezogene Angaben entfernt und die erforderlichen Rechte.</label><button className="primary" disabled={busy||!db}>{busy?'Wird eingereicht …':'Klausur zur Prüfung einreichen'}</button></form></>}
- {modal==='guest-receipt'&&<><span className="eyebrow">UPLOAD EINGEGANGEN</span><h2>Dein Beitrag macht den Unterschied.</h2><p>Deine Klausur liegt privat zur Prüfung vor. Melde dich auf diesem Gerät an, damit wir den Upload deinem Konto zuordnen können. Nach Freigabe erhältst du 5 Credits, zusätzlich zu deinen 3 Start-Credits.</p>{guestCode&&<label className="guest-recovery">Dein Browser speichert die Zuordnung nicht. Sichere diesen Code und löse ihn später unter Konto → Meine Uploads ein.<textarea readOnly value={guestCode} rows={3}/></label>}<p className="provider-note">Die Zuordnung ist innerhalb von 90 Tagen möglich.</p><div className="guest-receipt-actions"><a className="primary" href="/anmelden?mode=signup&next=%2Fkonto">Kostenloses Konto erstellen<ArrowUpRight size={16}/></a><a className="secondary" href="/anmelden?next=%2Fkonto">Anmelden</a></div></>}
+ {modal==='upload'&&<>
+  <h2>Klausur hochladen</h2>
+  {!user ? <><p>Melde dich an, um eine Klausur einzureichen.</p><a className="primary" href="/anmelden?next=%2Farchiv%3Fupload%3D1">Anmelden oder Konto erstellen</a></> : <>
+   <p>Entferne Schülernamen, Noten und Antworten. Lass die Lehrkraft genau diese Fassung freigeben.</p>
+   <p><a className="text-link" href="/freigabeformular" target="_blank" rel="noopener noreferrer">Freigabeformular öffnen und drucken</a></p>
+   <form onSubmit={upload}>
+    <label>Titel<input required maxLength={140} name="title" placeholder="z. B. Integralrechnung – Flächen berechnen"/></label><div className="form-grid"><label>Jahrgangsstufe<select name="grade">{Array.from({length:9},(_,i)=>i+5).map(n=><option key={n} value={n}>{n>=12?'Q'+n:n+'. Klasse'}</option>)}</select></label><label>Halbjahr<select name="semester"><option value="1">1. Halbjahr</option><option value="2">2. Halbjahr</option></select></label></div><label>Materialart<select name="material_type"><option value="Schulaufgabe">Klausur / Schulaufgabe</option><option value="Kurzarbeit">Kurzarbeit</option><option value="Ex">Ex / Stegreifaufgabe</option></select></label><label>Fach<select name="subject">{subjects.map((s:string)=><option key={s}>{s}</option>)}</select></label><label>Thema<input name="topic" required maxLength={140}/></label>
+    <label className="file-drop"><Upload/> 1. Bereinigtes Aufgabenblatt · PDF, maximal 10 MB<input required name="file" type="file" accept=".pdf,application/pdf"/></label>
+    <label className="file-drop"><Upload/> 2. Unterschriebene Freigabe · PDF oder Bild, maximal 10 MB<input required name="proof" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp"/></label>
+    <div className="form-grid">
+     <label>Name der freigebenden Person<input required name="grantor" minLength={2} maxLength={120}/></label>
+     <label>Funktion laut Formular<input required name="grantor_role" minLength={2} maxLength={120} placeholder="z. B. Lehrkraft"/></label>
+    </div>
+    <label>Freigabe gültig bis<input required type="date" name="valid_through"/></label>
+    <label className="checkbox"><input type="checkbox" name="solution"/> Lösung enthalten</label>
+    <label className="checkbox"><input required type="checkbox" name="consent"/> Die Freigabe gilt für diese Fassung und alle darin enthaltenen Materialien. Ich habe personenbezogene Schülerangaben entfernt und die Uploadregeln gelesen.</label>
+    <button className="primary" disabled={busy||!db}>{busy?'Wird eingereicht …':'Klausur zur Prüfung einreichen'}</button>
+   </form>
+  </>}
+ </>}
  {modal==='account'&&<><h2>Dein Altklausuro</h2><p>{credits} Credits · {user?.email}</p><h3>Deine Einreichungen</h3>{!mine.length&&<p>Noch keine Uploads. Dein erster Beitrag zählt.</p>}{mine.map(d=><div className="review" key={d.id}><b>{d.title}</b><span>{d.status==='pending'?'In Prüfung':d.status==='approved'?'Freigegeben':'Abgelehnt'}</span></div>)}<button className="secondary" onClick={async()=>{await db?.auth.signOut();setModal('');refresh()}}><LogOut size={16}/> Abmelden</button></>}
  {['privacy','rights'].includes(modal)&&<LegalContent kind={modal==='privacy'?'privacy':'rights'}/>}
  {modal==='report'&&<><h2>Inhalt melden</h2><p>Melde fehlende Rechte, personenbezogene Daten oder fehlerhafte Inhalte. Die Moderation prüft deine Meldung.</p>

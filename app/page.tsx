@@ -45,7 +45,7 @@ export default function Home() {
           <h2>Deine letzte Klausur hilft dir bei deiner nächsten.</h2>
           <p>Teile bereits geschriebene Klausuren mit anderen Schülern und sammle 5 Credits pro freigegebenem Upload, um weitere Altklausuren freizuschalten.</p>
           <a className="primary submit-cta" href="/archiv?upload=1"><span>Jetzt Altklausur hochladen</span><ArrowUpRight size={18} aria-hidden="true" /></a>
-          <small className="cta-reassurance">Upload ohne Anmeldung. Entferne vorher Namen, Noten und persönliche Angaben.</small>
+          <small className="cta-reassurance">Upload mit Konto und unterschriebener Freigabe. Entferne vorher Namen, Noten und persönliche Angaben.</small>
         </section>
       </main>
     </>

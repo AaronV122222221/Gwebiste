@@ -5,6 +5,7 @@ import {supabase as db} from '../../../lib/supabase';
 import SiteHeader from '../../site-header';
 import './moderation.css';
 import ModerationUsers from './users';
+import PermissionLog, {type PermissionRecord} from './permissions';
 
 type Submission = {
   id: string;
@@ -26,6 +27,9 @@ export default function ModerationPage() {
   const [reports, setReports] = useState<Report[]>([]);
   const [reportsUnavailable, setReportsUnavailable] = useState(false);
   const [selected, setSelected] = useState<Submission | null>(null);
+  const [permission, setPermission] = useState<PermissionRecord | null>(null);
+  const [proofUrl, setProofUrl] = useState('');
+  const [logVersion, setLogVersion] = useState(0);
   const [fileUrl, setFileUrl] = useState('');
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
@@ -75,6 +79,8 @@ export default function ModerationPage() {
         setSubmissions([]);
         setReports([]);
         setSelected(null);
+        setPermission(null);
+        setProofUrl('');
         setFileUrl('');
       }
     });
@@ -85,15 +91,24 @@ export default function ModerationPage() {
     if (!db || access !== 'ready' || busy) return;
     setSelected(submission);
     setFileUrl('');
+    setProofUrl('');
+    setPermission(null);
     setNotice('');
-    if (!submission.file_path) return;
     setBusy(true);
     try {
-      const result = await db.storage.from('exams').createSignedUrl(submission.file_path, 600);
+      const result = await db.rpc('upload_permission_log', {page_offset: 0, for_document: submission.id});
       if (result.error) throw result.error;
-      setFileUrl(result.data.signedUrl);
+      const record = result.data?.[0] as PermissionRecord | undefined;
+      setPermission(record ?? null);
+      const urls = await Promise.all([
+        submission.file_path ? db.storage.from('exams').createSignedUrl(submission.file_path, 120) : null,
+        record ? db.storage.from('upload-permissions').createSignedUrl(record.proof_path, 120) : null,
+      ]);
+      setFileUrl(urls[0]?.data?.signedUrl ?? '');
+      setProofUrl(urls[1]?.data?.signedUrl ?? '');
+      if (urls.some(url => url?.error)) setNotice('Eine Datei konnte nicht geöffnet werden. Wähle Ansehen erneut.');
     } catch {
-      setNotice('Die Datei konnte nicht geöffnet werden. Bitte versuche es erneut.');
+      setNotice('Die Einreichung konnte nicht geladen werden. Bitte versuche es erneut.');
     } finally {
       setBusy(false);
     }
@@ -101,6 +116,7 @@ export default function ModerationPage() {
 
   async function decide(id: string, approve: boolean) {
     if (!db || access !== 'ready' || busy) return;
+    if (approve && (selected?.id !== id || !permission || !proofUrl || !fileUrl)) return;
     if (approve && !window.confirm('Hast du Inhalt, Veröffentlichungsrechte, Anonymisierung und mögliche Duplikate geprüft?')) return;
     setBusy(true);
     setNotice('');
@@ -108,13 +124,14 @@ export default function ModerationPage() {
       const {error} = await db.rpc('moderate_document', {doc_id:id, approve});
       if (error) throw error;
       setSubmissions(rows => rows.filter(row => row.id !== id));
+      setLogVersion(version => version + 1);
       if (selected?.id === id) {
         setSelected(null);
         setFileUrl('');
       }
       setNotice(approve ? 'Klausur freigegeben.' : 'Klausur abgelehnt.');
-    } catch {
-      setNotice('Die Entscheidung konnte nicht gespeichert werden. Bitte versuche es erneut.');
+    } catch (error) {
+      setNotice(typeof error === 'object' && error && 'message' in error ? String(error.message) : 'Die Entscheidung konnte nicht gespeichert werden.');
     } finally {
       setBusy(false);
     }
@@ -158,7 +175,7 @@ export default function ModerationPage() {
                 <td>{row.created_at ? new Date(row.created_at).toLocaleDateString('de-DE') : '–'}</td>
                 <td><div className="moderation-actions">
                   <button className="secondary" disabled={busy} onClick={() => review(row)}>Ansehen</button>
-                  <button className="primary" disabled={busy} onClick={() => decide(row.id, true)}>Annehmen</button>
+                  
                   <button className="secondary" disabled={busy} onClick={() => decide(row.id, false)}>Ablehnen</button>
                 </div></td>
               </tr>)}</tbody>
@@ -166,6 +183,9 @@ export default function ModerationPage() {
           </div>}
         {selected && <section className="moderation-preview" aria-label="Dokumentvorschau">
           <h2 tabIndex={-1} ref={element => { element?.focus(); }}>{selected.title}</h2>
+          {permission ? <p><strong>Freigabe:</strong> {permission.grantor}, {permission.grantor_role} · gültig bis {permission.valid_through}</p> : !busy && <p>Für diesen Upload liegt kein Freigabebeleg vor.</p>}
+          {proofUrl && <p><a className="secondary" href={proofUrl} target="_blank" rel="noopener noreferrer">Unterschriebene Freigabe ansehen</a></p>}
+          {permission && <button className="primary" disabled={busy || !proofUrl || !fileUrl} onClick={() => decide(selected.id, true)}>Nach Prüfung annehmen</button>}
           <button className="secondary" disabled={busy} onClick={() => {setSelected(null);setFileUrl('');}}>Vorschau schließen</button>
           {selected.rights_note && <p><strong>Rechtehinweis</strong> {selected.rights_note}</p>}
           {selected.content && <pre className="document-text">{selected.content}</pre>}
@@ -186,6 +206,7 @@ export default function ModerationPage() {
             </tr>)}</tbody>
           </table></div>}
         </details>}
+        <PermissionLog version={logVersion}/>
         {admin && <ModerationUsers/>}
       </>}
     </main>
