@@ -1,9 +1,0 @@
-.permission-form { max-width: 760px; margin-inline: auto; }
-.permission-form-contact { font-size: .88rem; }
-.permission-print-help { color: #435b4c; }
-@media print {
-  header, footer, .permission-print-help { display: none !important; }
-  .permission-form { margin: 0; padding: 0; max-width: none; color: black; font-size: 11pt; }
-  .permission-form h1 { font-size: 21pt; }
-  .permission-form p { margin: 0 0 10pt; line-height: 1.35; }
-}
