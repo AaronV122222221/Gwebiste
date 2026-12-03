@@ -5,6 +5,7 @@ import {supabase as db} from '../../../lib/supabase';
 import SiteHeader from '../../site-header';
 import './moderation.css';
 import ModerationUsers from './users';
+import UploadHistory from './upload-history';
 import PermissionLog, {type PermissionRecord} from './permissions';
 
 type Submission = {
@@ -221,6 +222,7 @@ export default function ModerationPage() {
             </tr>)}</tbody>
           </table></div>}
         </details>}
+        {admin && <UploadHistory version={logVersion}/>}
         <PermissionLog version={logVersion}/>
         {admin && <ModerationUsers/>}
       </>}
