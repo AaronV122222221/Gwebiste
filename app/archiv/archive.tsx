@@ -153,7 +153,8 @@ export default function Archive({savedOnly=false, documentId}:{savedOnly?:boolea
     </div>
     <label>Freigabe gültig bis<input required type="date" name="valid_through"/></label>
     <label className="checkbox"><input type="checkbox" name="solution"/> Lösung enthalten</label>
-    <label className="checkbox"><input required type="checkbox" name="consent"/> Die Freigabe gilt für diese Fassung und alle darin enthaltenen Materialien. Ich habe personenbezogene Schülerangaben entfernt und die Uploadregeln gelesen.</label>
+    <label className="checkbox"><input required type="checkbox" name="consent"/> Das unterschriebene Formular gehört zu diesem Aufgabenblatt. Schülernamen, Noten und Antworten sind entfernt.</label>
+    <p><a className="text-link" href="/uploadregeln" target="_blank" rel="noopener noreferrer">Uploadregeln</a></p>
     <button className="primary" disabled={busy||!db}>{busy?'Wird eingereicht …':'Klausur zur Prüfung einreichen'}</button>
    </form>
   </>}
