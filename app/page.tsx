@@ -30,7 +30,7 @@ export default function Home() {
               <a className="all-subjects" href="/archiv">Alle Fächer<ArrowRight size={14} aria-hidden="true" /></a>
             </div>
             <div className="hero-share">
-              <a className="primary hero-share-cta" href="/archiv?upload=1">Jetzt Altklausur hochladen<ArrowUpRight size={17} aria-hidden="true" /></a>
+              <a className="primary hero-share-cta" href="#klausur-teilen">Altklausur teilen<ArrowUpRight size={17} aria-hidden="true" /></a>
             </div>
           </div>
         </section>
@@ -39,13 +39,12 @@ export default function Home() {
         <HowItWorks />
         <HomeFaq />
 
-        <section className="green-cta">
+        <section className="green-cta" id="klausur-teilen" aria-labelledby="share-heading">
           <PixelTransition direction="to-green" />
-          <div className="cta-mini-mark" aria-hidden="true"><span>1</span><ArrowRight size={24} /><span>5</span></div>
-          <h2>Deine letzte Klausur hilft dir bei deiner nächsten.</h2>
-          <p>Teile bereits geschriebene Klausuren mit anderen Schülern und sammle 5 Credits pro freigegebenem Upload, um weitere Altklausuren freizuschalten.</p>
-          <a className="primary submit-cta" href="/archiv?upload=1"><span>Jetzt Altklausur hochladen</span><ArrowUpRight size={18} aria-hidden="true" /></a>
-          <small className="cta-reassurance">Upload mit Konto und unterschriebener Freigabe. Entferne vorher Namen, Noten und persönliche Angaben.</small>
+          <h2 id="share-heading">Erst Freigabe holen, dann hochladen.</h2>
+          <p>Lass das Formular von deiner Lehrkraft unterschreiben, wenn sie das Blatt freigeben darf. Lade danach das bereinigte Aufgabenblatt und die unterschriebene Freigabe zusammen hoch.</p>
+          <a className="primary submit-cta" href="/freigabeformular.pdf" target="_blank" rel="noopener noreferrer"><span>Freigabeformular öffnen</span><ArrowUpRight size={18} aria-hidden="true" /></a>
+          <small className="cta-reassurance"><a href="/archiv?upload=1" style={{color:"inherit",textDecoration:"underline"}}>Freigabe schon da? Klausur hochladen</a></small>
         </section>
       </main>
     </>
