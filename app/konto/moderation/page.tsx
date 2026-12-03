@@ -114,14 +114,19 @@ export default function ModerationPage() {
     }
   }
 
-  async function decide(id: string, approve: boolean) {
+  async function decide(id: string, approve: boolean, fields?: FormData) {
     if (!db || access !== 'ready' || busy) return;
-    if (approve && (selected?.id !== id || !permission || !proofUrl || !fileUrl)) return;
+    if (approve && (!fields || selected?.id !== id || !permission || !proofUrl || !fileUrl)) return;
     if (approve && !window.confirm('Hast du Inhalt, Veröffentlichungsrechte, Anonymisierung und mögliche Duplikate geprüft?')) return;
     setBusy(true);
     setNotice('');
     try {
-      const {error} = await db.rpc('moderate_document', {doc_id:id, approve});
+      const {error} = approve && fields
+        ? await db.rpc('approve_licensed_upload', {
+          doc_id:id, verified_grantor:fields.get('grantor'), verified_role:fields.get('grantor_role'),
+          verified_until:fields.get('valid_through'),
+        })
+        : await db.rpc('moderate_document', {doc_id:id, approve:false});
       if (error) throw error;
       setSubmissions(rows => rows.filter(row => row.id !== id));
       setLogVersion(version => version + 1);
@@ -183,9 +188,17 @@ export default function ModerationPage() {
           </div>}
         {selected && <section className="moderation-preview" aria-label="Dokumentvorschau">
           <h2 tabIndex={-1} ref={element => { element?.focus(); }}>{selected.title}</h2>
-          {permission ? <p><strong>Freigabe:</strong> {permission.grantor}, {permission.grantor_role} · gültig bis {permission.valid_through}</p> : !busy && <p>Für diesen Upload liegt kein Freigabebeleg vor.</p>}
+          {!permission && !busy && <p>Für diesen Upload liegt kein Freigabebeleg vor.</p>}
           {proofUrl && <p><a className="secondary" href={proofUrl} target="_blank" rel="noopener noreferrer">Unterschriebene Freigabe ansehen</a></p>}
-          {permission && <button className="primary" disabled={busy || !proofUrl || !fileUrl} onClick={() => decide(selected.id, true)}>Nach Prüfung annehmen</button>}
+          {permission && <form className="account-form" key={selected.id} onSubmit={event => {
+            event.preventDefault();
+            void decide(selected.id, true, new FormData(event.currentTarget));
+          }}>
+            <label>Name laut Freigabe<input name="grantor" required minLength={2} maxLength={120} defaultValue={permission.grantor ?? ''}/></label>
+            <label>Funktion laut Freigabe<input name="grantor_role" required minLength={2} maxLength={120} defaultValue={permission.grantor_role ?? ''}/></label>
+            <label>Freigabe gültig bis<input type="date" name="valid_through" required defaultValue={permission.valid_through ?? ''}/></label>
+            <button className="primary" disabled={busy || !proofUrl || !fileUrl}>Nach Prüfung annehmen</button>
+          </form>}
           <button className="secondary" disabled={busy} onClick={() => {setSelected(null);setFileUrl('');}}>Vorschau schließen</button>
           {selected.rights_note && <p><strong>Rechtehinweis</strong> {selected.rights_note}</p>}
           {selected.content && <pre className="document-text">{selected.content}</pre>}

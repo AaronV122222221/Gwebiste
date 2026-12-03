@@ -8,9 +8,9 @@ export type PermissionRecord = {
   submitted_by: string;
   document_path: string;
   proof_path: string;
-  grantor: string;
-  grantor_role: string;
-  valid_through: string;
+  grantor: string | null;
+  grantor_role: string | null;
+  valid_through: string | null;
   usage_scope: string;
   submitted_at: string;
   reviewed_by: string | null;
@@ -73,7 +73,7 @@ export default function PermissionLog({version}: {version: number}) {
             <small>Dateiversion: {row.document_path}<br/>Konto: {row.submitted_by}</small>
           </details>
         </th>
-        <td>{row.grantor} · {row.grantor_role}<br/>{row.usage_scope}<br/>Gültig bis {row.valid_through}</td>
+        <td>{row.valid_through ? <>{row.grantor} · {row.grantor_role}<br/>{row.usage_scope}<br/>Gültig bis {row.valid_through}</> : 'Angaben noch nicht geprüft'}</td>
         <td>{row.decision === 'approved' ? (row.document_status === 'approved' ? 'Angenommen' : 'Gesperrt') : row.decision === 'rejected' ? 'Abgelehnt' : 'Offen'}
           {row.reviewed_at && <><br/>{dateTime(row.reviewed_at)}<br/><small>Prüfer: {row.reviewed_by}</small></>}
         </td>

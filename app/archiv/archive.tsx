@@ -62,8 +62,8 @@ export default function Archive({savedOnly=false, documentId}:{savedOnly?:boolea
     upload_id:id,upload_title:form.get('title'),upload_grade:Number(form.get('grade')),
     upload_semester:Number(form.get('semester')),upload_subject:form.get('subject'),upload_topic:form.get('topic'),
     upload_material_type:form.get('material_type'),upload_has_solution:form.has('solution'),
-    permission_path:proofPath,permission_grantor:form.get('grantor'),permission_grantor_role:form.get('grantor_role'),
-    permission_until:form.get('valid_through'),permission_confirmed:form.has('consent')
+    permission_path:proofPath,permission_grantor:null,permission_grantor_role:null,
+    permission_until:null,permission_confirmed:form.has('consent')
    });
    if (result.error) throw result.error;
   } catch (error) {
@@ -146,11 +146,6 @@ export default function Archive({savedOnly=false, documentId}:{savedOnly?:boolea
     <label>Titel<input required maxLength={140} name="title" placeholder="z. B. Integralrechnung – Flächen berechnen"/></label><div className="form-grid"><label>Jahrgangsstufe<select name="grade">{Array.from({length:9},(_,i)=>i+5).map(n=><option key={n} value={n}>{n>=12?'Q'+n:n+'. Klasse'}</option>)}</select></label><label>Halbjahr<select name="semester"><option value="1">1. Halbjahr</option><option value="2">2. Halbjahr</option></select></label></div><label>Materialart<select name="material_type"><option value="Schulaufgabe">Klausur / Schulaufgabe</option><option value="Kurzarbeit">Kurzarbeit</option><option value="Ex">Ex / Stegreifaufgabe</option></select></label><label>Fach<select name="subject">{subjects.map((s:string)=><option key={s}>{s}</option>)}</select></label><label>Thema<input name="topic" required maxLength={140}/></label>
     <label className="file-drop"><Upload/> 1. Bereinigtes Aufgabenblatt · PDF, maximal 10 MB<input required name="file" type="file" accept=".pdf,application/pdf"/></label>
     <label className="file-drop"><Upload/> 2. Unterschriebene Freigabe · PDF oder Bild, maximal 10 MB<input required name="proof" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp"/></label>
-    <div className="form-grid">
-     <label>Name der freigebenden Person<input required name="grantor" minLength={2} maxLength={120}/></label>
-     <label>Funktion laut Formular<input required name="grantor_role" minLength={2} maxLength={120} placeholder="z. B. Lehrkraft"/></label>
-    </div>
-    <label>Freigabe gültig bis<input required type="date" name="valid_through"/></label>
     <label className="checkbox"><input type="checkbox" name="solution"/> Lösung enthalten</label>
     <label className="checkbox"><input required type="checkbox" name="consent"/> Das Aufgabenblatt enthält keine Schülernamen, Noten oder Antworten, und die unterschriebene Freigabe erlaubt die Veröffentlichung des ganzen Blatts auf Altklausuro.</label>
     <button className="primary" disabled={busy||!db}>{busy?'Wird eingereicht …':'Klausur zur Prüfung einreichen'}</button>
