@@ -141,7 +141,6 @@ export default function Archive({savedOnly=false, documentId}:{savedOnly?:boolea
  {modal==='upload'&&<>
   <h2>Klausur hochladen</h2>
   {!user ? <><p>Melde dich an, um eine Klausur einzureichen.</p><a className="primary" href="/anmelden?next=%2Farchiv%3Fupload%3D1">Anmelden oder Konto erstellen</a></> : <>
-   <p>Entferne Schülernamen, Noten und Antworten. Lass die Lehrkraft genau diese Fassung freigeben.</p>
    <p><a className="text-link" href="/freigabeformular" target="_blank" rel="noopener noreferrer">Freigabeformular öffnen und drucken</a></p>
    <form onSubmit={upload}>
     <label>Titel<input required maxLength={140} name="title" placeholder="z. B. Integralrechnung – Flächen berechnen"/></label><div className="form-grid"><label>Jahrgangsstufe<select name="grade">{Array.from({length:9},(_,i)=>i+5).map(n=><option key={n} value={n}>{n>=12?'Q'+n:n+'. Klasse'}</option>)}</select></label><label>Halbjahr<select name="semester"><option value="1">1. Halbjahr</option><option value="2">2. Halbjahr</option></select></label></div><label>Materialart<select name="material_type"><option value="Schulaufgabe">Klausur / Schulaufgabe</option><option value="Kurzarbeit">Kurzarbeit</option><option value="Ex">Ex / Stegreifaufgabe</option></select></label><label>Fach<select name="subject">{subjects.map((s:string)=><option key={s}>{s}</option>)}</select></label><label>Thema<input name="topic" required maxLength={140}/></label>
@@ -153,8 +152,7 @@ export default function Archive({savedOnly=false, documentId}:{savedOnly?:boolea
     </div>
     <label>Freigabe gültig bis<input required type="date" name="valid_through"/></label>
     <label className="checkbox"><input type="checkbox" name="solution"/> Lösung enthalten</label>
-    <label className="checkbox"><input required type="checkbox" name="consent"/> Das unterschriebene Formular gehört zu diesem Aufgabenblatt. Schülernamen, Noten und Antworten sind entfernt.</label>
-    <p><a className="text-link" href="/uploadregeln" target="_blank" rel="noopener noreferrer">Uploadregeln</a></p>
+    <label className="checkbox"><input required type="checkbox" name="consent"/> Das Aufgabenblatt enthält keine Schülernamen, Noten oder Antworten, und die unterschriebene Freigabe erlaubt die Veröffentlichung des ganzen Blatts auf Altklausuro.</label>
     <button className="primary" disabled={busy||!db}>{busy?'Wird eingereicht …':'Klausur zur Prüfung einreichen'}</button>
    </form>
   </>}
