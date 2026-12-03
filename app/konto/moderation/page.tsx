@@ -27,6 +27,7 @@ export default function ModerationPage() {
   const [reports, setReports] = useState<Report[]>([]);
   const [reportsUnavailable, setReportsUnavailable] = useState(false);
   const [selected, setSelected] = useState<Submission | null>(null);
+  const [unlimitedPermission, setUnlimitedPermission] = useState(false);
   const [permission, setPermission] = useState<PermissionRecord | null>(null);
   const [proofUrl, setProofUrl] = useState('');
   const [logVersion, setLogVersion] = useState(0);
@@ -100,6 +101,7 @@ export default function ModerationPage() {
       if (result.error) throw result.error;
       const record = result.data?.[0] as PermissionRecord | undefined;
       setPermission(record ?? null);
+      setUnlimitedPermission(record?.valid_through === 'infinity');
       const urls = await Promise.all([
         submission.file_path ? db.storage.from('exams').createSignedUrl(submission.file_path, 120) : null,
         record ? db.storage.from('upload-permissions').createSignedUrl(record.proof_path, 120) : null,
@@ -124,7 +126,7 @@ export default function ModerationPage() {
       const {error} = approve && fields
         ? await db.rpc('approve_licensed_upload', {
           doc_id:id, verified_grantor:fields.get('grantor'), verified_role:fields.get('grantor_role'),
-          verified_until:fields.get('valid_through'),
+          verified_until:unlimitedPermission ? 'infinity' : fields.get('valid_through'),
         })
         : await db.rpc('moderate_document', {doc_id:id, approve:false});
       if (error) throw error;
@@ -196,7 +198,8 @@ export default function ModerationPage() {
           }}>
             <label>Name laut Freigabe<input name="grantor" required minLength={2} maxLength={120} defaultValue={permission.grantor ?? ''}/></label>
             <label>Funktion laut Freigabe<input name="grantor_role" required minLength={2} maxLength={120} defaultValue={permission.grantor_role ?? ''}/></label>
-            <label>Freigabe gültig bis<input type="date" name="valid_through" required defaultValue={permission.valid_through ?? ''}/></label>
+            <label className="checkbox"><input type="checkbox" checked={unlimitedPermission} onChange={event => setUnlimitedPermission(event.currentTarget.checked)}/> Der unterschriebene Beleg gilt unbefristet.</label>
+            {!unlimitedPermission && <label>Freigabe gültig bis<input type="date" name="valid_through" required defaultValue={permission.valid_through === 'infinity' ? '' : permission.valid_through ?? ''}/></label>}
             <button className="primary" disabled={busy || !proofUrl || !fileUrl}>Nach Prüfung annehmen</button>
           </form>}
           <button className="secondary" disabled={busy} onClick={() => {setSelected(null);setFileUrl('');}}>Vorschau schließen</button>

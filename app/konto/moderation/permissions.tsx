@@ -73,7 +73,7 @@ export default function PermissionLog({version}: {version: number}) {
             <small>Dateiversion: {row.document_path}<br/>Konto: {row.submitted_by}</small>
           </details>
         </th>
-        <td>{row.valid_through ? <>{row.grantor} · {row.grantor_role}<br/>{row.usage_scope}<br/>Gültig bis {row.valid_through}</> : 'Angaben noch nicht geprüft'}</td>
+        <td>{row.valid_through ? <>{row.grantor} · {row.grantor_role}<br/>{row.usage_scope}<br/>{row.valid_through === 'infinity' ? 'Unbefristet' : 'Gültig bis ' + row.valid_through}</> : 'Angaben noch nicht geprüft'}</td>
         <td>{row.decision === 'approved' ? (row.document_status === 'approved' ? 'Angenommen' : 'Gesperrt') : row.decision === 'rejected' ? 'Abgelehnt' : 'Offen'}
           {row.reviewed_at && <><br/>{dateTime(row.reviewed_at)}<br/><small>Prüfer: {row.reviewed_by}</small></>}
         </td>
