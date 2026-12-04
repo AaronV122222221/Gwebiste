@@ -44,6 +44,7 @@ export default function Home() {
           <h2 id="share-heading">Erst Freigabe holen, dann hochladen.</h2>
           <p>Lass das Formular von deiner Lehrkraft unterschreiben, wenn sie das Blatt freigeben darf. Lade danach das bereinigte Aufgabenblatt und die unterschriebene Freigabe zusammen hoch.</p>
           <a className="primary submit-cta" href="/freigabeformular.pdf" target="_blank" rel="noopener noreferrer"><span>Freigabeformular öffnen</span><ArrowUpRight size={18} aria-hidden="true" /></a>
+          <small className="cta-reassurance"><strong>iPad-Tipp:</strong> Speichere das Formular als PDF oder mach einen Screenshot vom ganzen Blatt. Lass deine Lehrkraft mit dem Apple Pencil unterschreiben und lade die unterschriebene PDF oder das Bild hoch.</small>
           <small className="cta-reassurance"><a href="/archiv?upload=1" style={{color:"inherit",textDecoration:"underline"}}>Freigabe schon da? Klausur hochladen</a></small>
         </section>
       </main>
