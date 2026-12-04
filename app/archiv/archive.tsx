@@ -13,6 +13,11 @@ import {subjects,filterDocuments,sortDocuments} from '../../lib/catalog.mjs';
 const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 type Doc={like_count?:number;is_sample?:boolean;sample_url?:string;id:string;title:string;subject:string;grade:number;semester:number;topic:string;has_solution:boolean;format:string;material_type?:string;created_at?:string;text?:string;status?:string;file_path?:string;content?:string;rights_note?:string;owner_id?:string};
+function samplePdfPath(document?: Doc | null) {
+ const path = document?.is_sample && document.sample_url?.match(/^https:\/\/(?:midavate\.com|altklausuro\.de)(\/muster\/[a-zA-Z0-9_-]+\.pdf)$/)?.[1];
+ return path || '';
+}
+
 export default function Archive({savedOnly=false, documentId}:{savedOnly?:boolean;documentId?:string}){
  const [catalogState,setCatalogState]=useState<'loading'|'ready'|'error'>('loading');
  const [reportId,setReportId]=useState('');
@@ -28,7 +33,7 @@ export default function Archive({savedOnly=false, documentId}:{savedOnly?:boolea
  async function bookmark(id:string){const before=saved;const next=saved.includes(id)?saved.filter(s=>s!==id):[...saved,id];setSaved(next);if(db&&user){const result=saved.includes(id)?await db.from('saved_documents').delete().eq('user_id',user.id).eq('document_id',id):await db.from('saved_documents').insert({user_id:user.id,document_id:id});if(result.error){setSaved(before);setNotice('Speichern fehlgeschlagen. Bitte erneut versuchen.');}}else{try{localStorage.setItem('kp-saved',JSON.stringify(next))}catch{setNotice('Merkliste konnte nicht gespeichert werden.')}}}
  async function loadFeedback(d:Doc){if(!db||!user)return;setHoverRating(0);const [mine,summary]=await Promise.all([db.from('document_feedback').select('liked,rating').eq('user_id',user.id).eq('document_id',d.id).maybeSingle(),db.rpc('feedback_summary',{doc_id:d.id})]);const totals=summary.data?.[0];setFeedback({liked:!!mine.data?.liked,rating:mine.data?.rating||0,likes:Number(totals?.likes||0),count:Number(totals?.rating_count||0),average:totals?.rating_average==null?null:Number(totals.rating_average)});}
  async function saveFeedback(liked:boolean,rating:number){if(!db||!user||!active){if(documentId)window.location.assign('/anmelden?next='+encodeURIComponent('/archiv/'+documentId));else setModal('auth');return;}const before=feedback;setFeedback({...feedback,liked,rating,likes:feedback.likes+(liked===feedback.liked?0:liked?1:-1)});const {error}=await db.from('document_feedback').upsert({user_id:user.id,document_id:active.id,liked,rating:rating||null,updated_at:new Date().toISOString()},{onConflict:'user_id,document_id'});if(error){setFeedback(before);setNotice('Bewertung konnte nicht gespeichert werden: '+error.message);return;}await loadFeedback(active);await refresh();}
- async function open(d:Doc){setBusy(true);try{if(d.is_sample&&d.sample_url?.startsWith('https://midavate.com/muster/')){setActive(d);setPreviewUrl(d.sample_url);setFeedback({liked:false,rating:0,likes:0,count:0,average:null});await loadFeedback(d);return;}if(!db){setNotice('Archiv derzeit nicht verfügbar.');return;}if(!user){window.location.assign('/anmelden?next='+encodeURIComponent('/archiv/'+d.id));return;}const {data,error}=await db.rpc('unlock_document',{doc_id:d.id});if(error)throw error;setActive({...d,text:data.content,file_path:data.file_path});setPreviewUrl('');if(data.file_path){const signed=await db.storage.from('exams').createSignedUrl(data.file_path,60);if(signed.error){setNotice('PDF konnte nicht geladen werden. Öffne die Datei erneut.');}else{setPreviewUrl(signed.data.signedUrl)}}setFeedback({liked:false,rating:0,likes:0,count:0,average:null});await loadFeedback(d);await refresh();window.dispatchEvent(new Event('profile-updated'));}catch(e:any){setNotice(e.message)}finally{setBusy(false)}}
+ async function open(d:Doc){setBusy(true);try{const sampleUrl=samplePdfPath(d);if(sampleUrl){setActive(d);setPreviewUrl(sampleUrl);setFeedback({liked:false,rating:0,likes:0,count:0,average:null});await loadFeedback(d);return;}if(!db){setNotice('Archiv derzeit nicht verfügbar.');return;}if(!user){window.location.assign('/anmelden?next='+encodeURIComponent('/archiv/'+d.id));return;}const {data,error}=await db.rpc('unlock_document',{doc_id:d.id});if(error)throw error;setActive({...d,text:data.content,file_path:data.file_path});setPreviewUrl('');if(data.file_path){const signed=await db.storage.from('exams').createSignedUrl(data.file_path,60);if(signed.error){setNotice('PDF konnte nicht geladen werden. Öffne die Datei erneut.');}else{setPreviewUrl(signed.data.signedUrl)}}setFeedback({liked:false,rating:0,likes:0,count:0,average:null});await loadFeedback(d);await refresh();window.dispatchEvent(new Event('profile-updated'));}catch(e:any){setNotice(e.message)}finally{setBusy(false)}}
  async function googleLogin(){if(!db)return;setBusy(true);const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin+'/archiv'}});if(error){setNotice(error.message);setBusy(false)}}
  async function auth(e:React.FormEvent<HTMLFormElement>){e.preventDefault();if(!db){setNotice('Anmeldung wird nach Verbindung mit Supabase verfügbar. Bitte später erneut versuchen.');return;}setBusy(true);const f=new FormData(e.currentTarget);const args={email:String(f.get('email')),password:String(f.get('password'))};const {error}=signup?await db.auth.signUp({...args,options:{emailRedirectTo:window.location.origin+'/archiv'}}):await db.auth.signInWithPassword(args);setBusy(false);if(error)setNotice(error.message);else{setModal(!signup&&new URLSearchParams(window.location.search).has('upload')?'upload':'');setNotice(signup?'Konto angelegt. Bestätige gegebenenfalls die E-Mail zur Anmeldung.':'Du bist angemeldet.');refresh();}}
  async function upload(e:React.FormEvent<HTMLFormElement>) {
@@ -77,7 +82,7 @@ export default function Archive({savedOnly=false, documentId}:{savedOnly?:boolea
   setBusy(false);
   void refresh().catch(() => {});
  }
- async function fileOpen(d:Doc){if(d.is_sample&&d.sample_url?.startsWith('https://midavate.com/muster/')){window.open(d.sample_url,'_blank','noopener,noreferrer');return;}if(!db||!d.file_path)return;const {data,error}=await db.storage.from('exams').createSignedUrl(d.file_path,60);if(error)setNotice(error.message);else window.open(data.signedUrl,'_blank','noopener,noreferrer');}
+ async function fileOpen(d:Doc){const sampleUrl=samplePdfPath(d);if(sampleUrl){window.open(sampleUrl,'_blank','noopener,noreferrer');return;}if(!db||!d.file_path)return;const {data,error}=await db.storage.from('exams').createSignedUrl(d.file_path,60);if(error)setNotice(error.message);else window.open(data.signedUrl,'_blank','noopener,noreferrer');}
  async function report(e:React.FormEvent<HTMLFormElement>){
   e.preventDefault();
   if(!db||!selectedReport||busy)return;
@@ -99,7 +104,7 @@ export default function Archive({savedOnly=false, documentId}:{savedOnly?:boolea
  const reportMatches=reportSearch.trim()?docs.filter(d=>d.title.toLocaleLowerCase('de').includes(reportSearch.trim().toLocaleLowerCase('de'))).slice(0,8):[];
  const documentHref=(d:Doc)=>'/archiv/'+encodeURIComponent(d.id);
  const reportHref=(d:Doc)=>'/archiv?legal=report&document='+encodeURIComponent(d.id);
- const samplePdf=detail?.is_sample&&detail.sample_url?.startsWith('https://midavate.com/muster/')?detail.sample_url:'';
+ const samplePdf=samplePdfPath(detail);
  const openedDetail=active&&active.id===documentId?active:null;
  const detailPdf=samplePdf||(openedDetail?previewUrl:'');
  return <><SiteHeader/>

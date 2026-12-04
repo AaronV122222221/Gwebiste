@@ -1,6 +1,11 @@
 import {createClient} from 'npm:@supabase/supabase-js@2.119.2';
-const cors={'Access-Control-Allow-Origin':'https://midavate.com','Access-Control-Allow-Headers':'authorization, x-client-info, apikey, content-type','Access-Control-Allow-Methods':'POST, OPTIONS'};
+const allowedOrigins = new Set(['https://midavate.com', 'https://altklausuro.de']);
+const corsHeaders = {'Vary':'Origin','Access-Control-Allow-Headers':'authorization, x-client-info, apikey, content-type','Access-Control-Allow-Methods':'POST, OPTIONS'};
 Deno.serve(async(req:Request)=>{
+ const origin = req.headers.get('Origin');
+ const cors = origin && allowedOrigins.has(origin)
+  ? {...corsHeaders, 'Access-Control-Allow-Origin': origin}
+  : corsHeaders;
  const reply=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,'Content-Type':'application/json'}});
  if(req.method==='OPTIONS')return new Response('ok',{headers:cors});
  if(req.method!=='POST')return reply({error:'Methode nicht erlaubt.'},405);
