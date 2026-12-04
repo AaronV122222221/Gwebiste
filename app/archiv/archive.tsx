@@ -141,7 +141,7 @@ export default function Archive({savedOnly=false, documentId}:{savedOnly?:boolea
  {modal==='upload'&&<>
   <h2>Klausur hochladen</h2>
   {!user ? <><p>Melde dich an, um eine Klausur einzureichen.</p><a className="primary" href="/anmelden?next=%2Farchiv%3Fupload%3D1">Anmelden oder Konto erstellen</a></> : <>
-   <p>iPad-Tipp: Öffne das PDF in „Dateien“ und lass deine Lehrkraft mit „Markieren“ unterschreiben. Lade das ausgefüllte PDF oder einen vollständigen Screenshot hoch.</p>
+   <p>iPad-Tipp: Speichere das Formular als PDF oder mach einen Screenshot vom ganzen Blatt. Lass deine Lehrkraft mit dem Apple Pencil unterschreiben und lade die unterschriebene PDF oder das Bild hoch.</p>
    <p><a className="text-link" href="/freigabeformular.pdf" target="_blank" rel="noopener noreferrer">Freigabeformular öffnen</a></p>
    <form onSubmit={upload}>
     <label>Titel<input required maxLength={140} name="title" placeholder="z. B. Integralrechnung – Flächen berechnen"/></label><div className="form-grid"><label>Jahrgangsstufe<select name="grade">{Array.from({length:9},(_,i)=>i+5).map(n=><option key={n} value={n}>{n>=12?'Q'+n:n+'. Klasse'}</option>)}</select></label><label>Halbjahr<select name="semester"><option value="1">1. Halbjahr</option><option value="2">2. Halbjahr</option></select></label></div><label>Materialart<select name="material_type"><option value="Schulaufgabe">Klausur / Schulaufgabe</option><option value="Kurzarbeit">Kurzarbeit</option><option value="Ex">Ex / Stegreifaufgabe</option></select></label><label>Fach<select name="subject">{subjects.map((s:string)=><option key={s}>{s}</option>)}</select></label><label>Thema<input name="topic" required maxLength={140}/></label>
