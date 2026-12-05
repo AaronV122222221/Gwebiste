@@ -56,6 +56,3 @@ export default function Home() {
     </>
   );
 }
-
-(node:15244) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
-(Use `node --trace-warnings ...` to show where the warning was created)
