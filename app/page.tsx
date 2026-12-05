@@ -1,10 +1,15 @@
 import { ArrowUpRight, ArrowRight, Search } from 'lucide-react';
+import type { Metadata } from 'next';
 import SiteHeader from './site-header';
 import HowItWorks from './how-it-works';
 import PixelTransition from './pixel-transition';
 import LearningEvidence from './learning-evidence';
 import HomeFaq from './home-faq';
 import './home-copy.css';
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
 
 const subjects = ['Mathematik', 'Deutsch', 'Englisch', 'Biologie'];
 
@@ -51,3 +56,6 @@ export default function Home() {
     </>
   );
 }
+
+(node:15244) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
