@@ -153,7 +153,8 @@ export default function Archive({savedOnly=false, documentId}:{savedOnly?:boolea
     <label className="file-drop"><Upload/> 1. Bereinigtes Aufgabenblatt · PDF, maximal 10 MB<input required name="file" type="file" accept=".pdf,application/pdf"/></label>
     <label className="file-drop"><Upload/> 2. Unterschriebene Freigabe · PDF oder Bild, maximal 10 MB<input required name="proof" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp"/></label>
     <label className="checkbox"><input type="checkbox" name="solution"/> Lösung enthalten</label>
-    <label className="checkbox"><input required type="checkbox" name="consent"/> Das Aufgabenblatt enthält keine Schülernamen, Noten oder Antworten, und die unterschriebene Freigabe erlaubt die Veröffentlichung des ganzen Blatts auf Altklausuro.</label>
+    <p>Eigene Mitschriften, Notizen und Lösungswege dürfen auf dem Blatt bleiben. Entferne Namen, Noten, Unterschriften und andere persönliche Angaben.</p>
+    <label className="checkbox"><input required type="checkbox" name="consent"/> Ich habe persönliche Angaben entfernt. Die unterschriebene Freigabe deckt diese Fassung mit allen enthaltenen Materialien ab.</label>
     <button className="primary" disabled={busy||!db}>{busy?'Wird eingereicht …':'Klausur zur Prüfung einreichen'}</button>
    </form>
   </>}
