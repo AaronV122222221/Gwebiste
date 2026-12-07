@@ -1,12 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
 
-const videos = [
-  { name: 'Daniel Jung', topic: 'Mustererkennung', id: '9Ryu3ykAIVw', seconds: 64, time: '1:04', quote: 'Es geht darum, Muster zu erkennen.' },
-  { name: 'Ali Abdaal', topic: 'Altklausuren', id: 'wJ-suqzHP20', seconds: 407, time: '6:47', quote: 'Ich würde mich auf Übungsblätter und Altklausuren konzentrieren.' },
-  { name: 'UnJaded Jade', topic: 'Fehleranalyse', id: 'LxkjjU42h8s', seconds: 72, time: '1:12', quote: 'Entscheidend ist, wie du die Aufgaben auswertest, nachdem du sie bearbeitet hast.' },
-  { name: 'Matthew Smith', topic: 'Prüfungsbedingungen', id: 'v8EbhJSSwdQ', seconds: 700, time: '11:40', quote: 'Du musst sie unter Prüfungsbedingungen mit Zeitlimit bearbeiten.' },
-];
-
 export default function LearningEvidence() {
   return (
     <section className="exam-proof" aria-labelledby="learning-heading">
@@ -24,25 +17,6 @@ export default function LearningEvidence() {
         </figure>
       </div>
 
-      <section className="exam-proof-voices" aria-labelledby="exam-proof-voices">
-        <h3 id="exam-proof-voices">Was Lern-YouTuber zur Prüfungsvorbereitung sagen</h3>
-        <div className="exam-proof-quotes">
-          {videos.map(({ name, topic, id, seconds, time, quote }) => (
-            <figure className="exam-proof-quote" key={id}>
-              <blockquote>„{quote}“</blockquote>
-              <figcaption>
-                <a href={`https://www.youtube.com/watch?v=${id}&t=${seconds}s`}>
-                  <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} width={480} height={360} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
-                  <span><strong>{name}</strong><small>{topic} · {time}</small></span>
-                  <ArrowUpRight className="exam-proof-out" size={16} aria-hidden="true" />
-                </a>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-        <p className="exam-proof-note">Englische Aussagen sind ins Deutsche übersetzt.</p>
-      </section>
-
       <style>{styles}</style>
     </section>
   );
@@ -53,13 +27,12 @@ const styles = `
     --proof-ink: #162b22;
     --proof-green: #176444;
     --proof-muted: #455e51;
-    --proof-line: #dce7df;
     color: var(--proof-ink);
     width: min(1120px, calc(100% - 64px));
     margin: 0 auto;
     padding: clamp(68px, 9vw, 128px) 0 clamp(36px, 6vw, 72px);
   }
-  .exam-proof :is(h2,h3,p,blockquote,figure) { margin: 0; }
+  .exam-proof :is(h2,p,figure) { margin: 0; }
   .exam-proof p { color: var(--proof-muted); line-height: 1.6; }
   .exam-proof a:focus-visible { outline: 2px solid var(--proof-green); outline-offset: 4px; }
   .exam-proof-lead {
@@ -84,25 +57,11 @@ const styles = `
   .exam-proof-meme figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; margin-top: 8px; font-size: .8125rem; color: var(--proof-muted); }
   .exam-proof-meme figcaption a { display: inline-flex; min-height: 28px; align-items: center; gap: 5px; }
   .exam-proof a:hover { text-decoration: underline; text-underline-offset: .22em; }
-  .exam-proof-voices { margin-top: clamp(38px, 6vw, 75px); }
-  .exam-proof-voices h3 { font-size: clamp(1.3rem, 2.15vw, 1.7rem); letter-spacing: -.04em; }
-  .exam-proof-quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 34px; margin-top: 12px; }
-  .exam-proof-quote { display: flex; flex-direction: column; justify-content: space-between; gap: 15px; border-top: 1px solid var(--proof-line); padding: 19px 0; }
-  .exam-proof-quote blockquote { max-width: 39ch; font-size: clamp(1rem, 1.7vw, 1.225rem); font-weight: 500; line-height: 1.42; letter-spacing: -.018em; }
-  .exam-proof-quote a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
-  .exam-proof-quote img { display: block; width: 71px; height: 40px; border-radius: 5px; object-fit: cover; background: #e8eee9; }
-  .exam-proof-quote strong, .exam-proof-quote small { display: block; }
-  .exam-proof-quote strong { color: var(--proof-ink); font-size: .875rem; }
-  .exam-proof-quote small, .exam-proof .exam-proof-note { color: var(--proof-muted); font-size: .8125rem; }
-  .exam-proof-out { color: var(--proof-green); flex-shrink: 0; }
   .exam-proof .exam-proof-cta { display: inline-flex; align-items: center; min-height: 44px; margin-top: 20px; padding: 9px 16px; border-radius: 99px; background: var(--proof-green); color: white; font-size: .875rem; font-weight: 650; }
   @media (max-width: 760px) {
     .exam-proof { width: calc(100% - 36px); }
     .exam-proof-lead { grid-template-columns: minmax(0, 1fr); }
     .exam-proof-meme { justify-self: start; }
-  }
-  @media (max-width: 520px) {
-    .exam-proof-quotes { grid-template-columns: minmax(0, 1fr); }
   }
 
 `;
