@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import SiteHeader from './site-header';
 import HowItWorks from './how-it-works';
 import PixelTransition from './pixel-transition';
-import LearningEvidence from './learning-evidence';
 import HomeFaq from './home-faq';
 import './home-copy.css';
 
@@ -40,7 +39,6 @@ export default function Home() {
           </div>
         </section>
 
-        <LearningEvidence />
         <HowItWorks />
         <HomeFaq />
 
