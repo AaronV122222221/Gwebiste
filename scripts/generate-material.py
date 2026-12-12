@@ -98,23 +98,37 @@ for name,entry in [('sample-records',record),('sample-data',dict(subject='Deutsc
     (root/'scripts'/(name+'.json')).write_text(json.dumps([entry],ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 
 new('freigabeformular.pdf','Freigabe für Altklausuro')
-header('FREIGABE    /    ALTKLAUSURO.DE','Freigabe für ein Aufgabenblatt','Bitte erst die bereinigte Endfassung prüfen und dann dieses Blatt getrennt unterschreiben.','Altklausuro    /    Stand 12. Dezember 2026    /    Kontakt: aaronlieven.siebold@gmail.com                               1 / 1')
-text(175,'Welches Blatt ist gemeint?',13,True,green)
-text(197,'Fach, Jahrgang, Datum, Variante und Seitenzahl. Bitte keine Schülernamen angeben.',10,False,grey)
-rule(242)
-text(276,'Was erlaube ich?',13,True,green)
-y=299
-for paragraph in [
-'Ich darf die beschriebene Endfassung für diese Nutzung freigeben. Alle nötigen Rechte an Aufgaben, Texten, Abbildungen und Lösungen sind geklärt. Dies gilt auch für fremde Bestandteile und die Veröffentlichung ohne persönliche Namensnennung. Erforderliche Quellenhinweise bleiben erhalten.',
-'Die einreichende Person darf das Blatt und diesen Beleg kopieren und getrennt bei Altklausuro hochladen. Ich räume Aaron Siebold als Betreiber von altklausuro.de das einfache, unentgeltliche, zeitlich unbefristete Recht ein, das Blatt zu speichern, zu vervielfältigen und registrierten Nutzern weltweit auf altklausuro.de zur persönlichen Prüfungsvorbereitung online zugänglich zu machen.',
-'Die Nutzer dürfen das Blatt dafür ansehen, herunterladen und ausdrucken. Titel, Fach und Thema sind öffentlich sichtbar. Der unterschriebene Beleg wird nicht veröffentlicht. Die Freigabe umfasst kein KI-Training und keine Nutzung auf anderen Plattformen.']:
-    y=text(y,paragraph,11,step=15)+10
-assert y<535,y
-rule(566)
-text(583,'Vollständiger Name der berechtigten Person in Druckschrift',10,False,grey)
-rule(639)
-text(656,'Datum und Unterschrift',10,False,grey)
-text(692,'Hinweis zum Datenschutz',11,True,green)
-text(711,'Aaron Siebold erhält den Beleg über die einreichende Person. Name, Blattkennung, Datum und Unterschrift dienen der Prüfung und dem Nachweis der Nutzungsrechte (Art. 6 Abs. 1 lit. f DSGVO). Nur zur Prüfung berechtigte Personen haben Zugriff. Informationen zu Speicherdauer, Empfängern, Auskunft und Widerspruch:',10,step=13)
-link(766,'datenschutz#freigabe','altklausuro.de/datenschutz#freigabe')
+
+def line(y,x=50,end=545,weight=.65):
+    c.setLineWidth(weight)
+    c.setStrokeColorRGB(0,0,0)
+    c.line(x,842-y,end,842-y)
+def label(y,caption,x=50):
+    text(y,caption,9,False,'#000000',x)
+def heading(y,caption):
+    text(y,caption,12,True,'#000000',50)
+heading(55,'Altklausuro')
+label(55,'altklausuro.de',486)
+line(68,weight=1.2)
+c.setFont('Times-Bold',26)
+c.drawString(50,728,'Freigabeerklärung für Aufgabenblätter')
+heading(160,'1.   Angaben zum Aufgabenblatt')
+for y,x,end,caption in [(207,50,354,'Fach und Thema'),(207,375,545,'Jahrgangsstufe'),(266,50,205,'Prüfungsdatum'),(266,225,426,'Bezeichnung oder Variante'),(266,446,545,'Seitenzahl')]:
+    line(y,x,end)
+    label(y+14,caption,x)
+heading(326,'2.   Erklärung zur Rechteinhaberschaft')
+def clause(y,value):
+    end=text(y,value,11,False,'#000000',50,495,16)
+    return end
+end=clause(352,'Ich bin berechtigt, das oben bezeichnete Aufgabenblatt in der vorliegenden Fassung für die nachstehende Nutzung freizugeben. Die erforderlichen Rechte umfassen sämtliche enthaltenen Aufgaben, Texte, Abbildungen und Lösungen, auch von Dritten, sowie die Veröffentlichung ohne persönliche Namensnennung. Erforderliche Quellenangaben bleiben erhalten.')
+heading(end+22,'3.   Einräumung von Nutzungsrechten')
+end=clause(end+48,'Die einreichende Person darf das Aufgabenblatt und diese Erklärung vervielfältigen und getrennt bei Altklausuro hochladen. Ich räume Aaron Siebold als Betreiber von altklausuro.de das einfache, unentgeltliche, zeitlich und räumlich unbeschränkte Recht ein, das Aufgabenblatt zu speichern, zu vervielfältigen und registrierten Nutzern auf altklausuro.de zur persönlichen Prüfungsvorbereitung online zugänglich zu machen.')
+end=clause(end+9,'Registrierte Nutzer dürfen das Aufgabenblatt zu diesem Zweck ansehen, herunterladen und ausdrucken. Titel, Fach und Thema sind öffentlich sichtbar. Die unterzeichnete Erklärung wird nicht veröffentlicht. Die Freigabe umfasst weder KI-Training noch die Nutzung auf anderen Plattformen.')
+assert end<655,end
+line(690)
+label(705,'Vollständiger Name der berechtigten Person in Druckschrift')
+line(770,50,204)
+line(770,229,545)
+label(785,'Datum')
+label(785,'Unterschrift der berechtigten Person',229)
 c.save()
