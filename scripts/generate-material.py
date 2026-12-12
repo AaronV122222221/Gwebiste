@@ -99,36 +99,50 @@ for name,entry in [('sample-records',record),('sample-data',dict(subject='Deutsc
 
 new('freigabeformular.pdf','Freigabe für Altklausuro')
 
-def line(y,x=50,end=545,weight=.65):
+
+c.setStrokeColorRGB(0,0,0)
+c.setFillColorRGB(0,0,0)
+def line(y,x=54,end=541,weight=.55):
     c.setLineWidth(weight)
-    c.setStrokeColorRGB(0,0,0)
     c.line(x,842-y,end,842-y)
-def label(y,caption,x=50):
-    text(y,caption,9,False,'#000000',x)
-def heading(y,caption):
-    text(y,caption,12,True,'#000000',50)
-heading(55,'Altklausuro')
-label(55,'altklausuro.de',486)
-line(68,weight=1.2)
-c.setFont('Times-Bold',26)
-c.drawString(50,728,'Freigabeerklärung für Aufgabenblätter')
-heading(160,'1.   Angaben zum Aufgabenblatt')
-for y,x,end,caption in [(207,50,354,'Fach und Thema'),(207,375,545,'Jahrgangsstufe'),(266,50,205,'Prüfungsdatum'),(266,225,426,'Bezeichnung oder Variante'),(266,446,545,'Seitenzahl')]:
-    line(y,x,end)
-    label(y+14,caption,x)
-heading(326,'2.   Erklärung zur Rechteinhaberschaft')
-def clause(y,value):
-    end=text(y,value,11,False,'#000000',50,495,16)
-    return end
-end=clause(352,'Ich bin berechtigt, das oben bezeichnete Aufgabenblatt in der vorliegenden Fassung für die nachstehende Nutzung freizugeben. Die erforderlichen Rechte umfassen sämtliche enthaltenen Aufgaben, Texte, Abbildungen und Lösungen, auch von Dritten, sowie die Veröffentlichung ohne persönliche Namensnennung. Erforderliche Quellenangaben bleiben erhalten.')
-heading(end+22,'3.   Einräumung von Nutzungsrechten')
-end=clause(end+48,'Die einreichende Person darf das Aufgabenblatt und diese Erklärung vervielfältigen und getrennt bei Altklausuro hochladen. Ich räume Aaron Siebold als Betreiber von altklausuro.de das einfache, unentgeltliche, zeitlich und räumlich unbeschränkte Recht ein, das Aufgabenblatt zu speichern, zu vervielfältigen und registrierten Nutzern auf altklausuro.de zur persönlichen Prüfungsvorbereitung online zugänglich zu machen.')
-end=clause(end+9,'Registrierte Nutzer dürfen das Aufgabenblatt zu diesem Zweck ansehen, herunterladen und ausdrucken. Titel, Fach und Thema sind öffentlich sichtbar. Die unterzeichnete Erklärung wird nicht veröffentlicht. Die Freigabe umfasst weder KI-Training noch die Nutzung auf anderen Plattformen.')
+def label(y,caption,size=11,bold=False,x=54):
+    c.setFont('Helvetica-Bold' if bold else 'Helvetica',size)
+    c.drawString(x,842-y,caption)
+def field(y,caption):
+    label(y,caption,10.5)
+    line(y+2,208)
+def paragraph(y,content):
+    face='Times-Roman'
+    size=12
+    lines=simpleSplit(content,face,size,487)
+    block=c.beginText(54,842-y)
+    block.setFont(face,size)
+    block.setLeading(16)
+    for i,row in enumerate(lines):
+        gap=(487-c.stringWidth(row,face,size))/max(1,row.count(' '))
+        block.setWordSpace(gap if i<len(lines)-1 and gap<3 else 0)
+        block.textLine(row)
+    block.setWordSpace(0)
+    c.drawText(block)
+    return y+16*len(lines)
+
+label(55,'ALTKLAUSURO',10,True)
+c.setFont('Helvetica',10)
+c.drawRightString(541,787,'altklausuro.de')
+line(67,weight=1)
+c.setFont('Times-Bold',25)
+c.drawString(54,735,'Freigabeerklärung für Aufgabenblätter')
+label(151,'Angaben zum Aufgabenblatt',12,True)
+for index,caption in enumerate(['Fach und Jahrgangsstufe','Thema oder Bezeichnung','Prüfungsdatum','Variante und Seitenzahl']):
+    field(184+index*33,caption)
+
+label(327,'Rechte am Aufgabenblatt',12,True)
+end=paragraph(351,'Ich bin berechtigt, das oben bezeichnete Aufgabenblatt in der vorliegenden Fassung für die nachstehende Nutzung freizugeben. Die erforderlichen Rechte umfassen sämtliche enthaltenen Aufgaben, Texte, Abbildungen und Lösungen, auch von Dritten, sowie die Veröffentlichung ohne persönliche Namensnennung. Erforderliche Quellenangaben bleiben erhalten.')
+label(end+21,'Einräumung von Nutzungsrechten',12,True)
+end=paragraph(end+45,'Die einreichende Person darf das Aufgabenblatt und diese Erklärung vervielfältigen und getrennt bei Altklausuro hochladen. Ich räume Aaron Siebold als Betreiber von altklausuro.de das einfache, unentgeltliche, zeitlich und räumlich unbeschränkte Recht ein, das Aufgabenblatt zu speichern, zu vervielfältigen und registrierten Nutzern auf altklausuro.de zur persönlichen Prüfungsvorbereitung online zugänglich zu machen.')
+end=paragraph(end+8,'Registrierte Nutzer dürfen das Aufgabenblatt zu diesem Zweck ansehen, herunterladen und ausdrucken. Titel, Fach und Thema sind öffentlich sichtbar. Die unterzeichnete Erklärung wird nicht veröffentlicht. Die Freigabe umfasst weder KI-Training noch die Nutzung auf anderen Plattformen.')
 assert end<655,end
-line(690)
-label(705,'Vollständiger Name der berechtigten Person in Druckschrift')
-line(770,50,204)
-line(770,229,545)
-label(785,'Datum')
-label(785,'Unterschrift der berechtigten Person',229)
+field(650,'Name in Druckschrift')
+field(707,'Datum')
+field(764,'Unterschrift')
 c.save()
