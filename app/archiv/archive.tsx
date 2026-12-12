@@ -150,7 +150,7 @@ export default function Archive({savedOnly=false, documentId}:{savedOnly?:boolea
 {modal==='auth'&&<AuthPanel returnTo={new URLSearchParams(window.location.search).has('upload')?'/archiv?upload=1':'/archiv'}/>}
  {modal==='upload'&&<>
   <h2>Klausur hochladen</h2>
-  <p>Du brauchst das anonymisierte Blatt und die unterschriebene Freigabe als zwei getrennte Dateien. Nach der Freigabe erhältst du 5 Credits.</p>
+  <p>Bearbeite nur eine erlaubte Kopie. Lade die anonymisierte PDF und die unterschriebene Freigabe getrennt hoch. Nach der Prüfung und Freigabe erhältst du 5 Credits.</p>
   <p><a className="text-link" href="/freigabeformular.pdf" target="_blank" rel="noreferrer">Freigabeformular öffnen</a> · <a className="text-link" href="/uploadregeln" target="_blank" rel="noreferrer">Uploadregeln</a></p>
   {!user ? <><p>Melde dich an, um eine Klausur einzureichen.</p><a className="primary" href="/anmelden?next=%2Farchiv%3Fupload%3D1">Anmelden oder Konto erstellen</a></> : <>
    <form onSubmit={upload}>

@@ -31,7 +31,8 @@ export function LegalContent({kind}:{kind:LegalKind}){return kind==='privacy'?<>
  <h1>Uploadregeln</h1>
  <p className="legal-lead">Du brauchst zwei getrennte Dateien. Ein Aufgabenblatt ohne persönliche Daten und die zugehörige unterschriebene Freigabe.</p>
  <section><h2>1. Aufgabenblatt vorbereiten</h2>
- <p>Nur bereits geschriebene, nicht mehr vertrauliche Prüfungen. Keine kommenden Prüfungen oder Nachschriften. Entferne Namen, Noten, Kürzel, Unterschriften und erkennbare persönliche Angaben auch aus Kommentaren, Dateieigenschaften und dem Titel. Eigene anonyme Lösungswege dürfen bleiben, wenn du sie teilen darfst.</p>
+ <p>Bitte deine Lehrkraft am besten um eine leere, zur Weitergabe freigegebene Aufgabenfassung. Bearbeite nur eine erlaubte Kopie. Ein zur Einsicht mitgegebenes Original musst du am bayerischen Gymnasium nach <a href="https://www.gesetze-bayern.de/Content/Document/BayGSO-25" target="_blank" rel="noreferrer">§ 25 Abs. 2 GSO</a> innerhalb einer Woche unverändert zurückgeben.</p>
+ <p>Teile nur abgeschlossene, nicht mehr vertrauliche Prüfungen. Steht noch eine Nachschrift aus, warte mit der Einreichung. Entferne Namen, Noten, Kürzel, Unterschriften und erkennbare persönliche Angaben auch aus Kommentaren, Dateieigenschaften und dem Titel. Eigene anonyme Lösungswege dürfen bleiben, wenn du sie teilen darfst.</p>
  <p>Nutze eine echte Schwärzungsfunktion. Ein schwarzes Rechteck kann Text nur verdecken. Öffne die fertige PDF erneut und prüfe, ob sich entfernte Angaben noch suchen oder kopieren lassen.</p></section>
  <section><h2>2. Rechte klären</h2>
  <p>Lass die berechtigte Person die fertige Fassung prüfen und das <a href="/freigabeformular.pdf" target="_blank" rel="noreferrer">Freigabeformular</a> unterschreiben. Die Erlaubnis für den Unterricht allein reicht für das Online-Archiv nicht. Auch eine Lehrkraft kann nur Rechte einräumen, über die sie verfügt.</p>

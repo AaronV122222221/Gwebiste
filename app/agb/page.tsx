@@ -36,7 +36,7 @@ export default function TermsPage() {
 
         <section>
           <h2>4. Aufgabenblätter einreichen</h2>
-          <p>Reiche das bereinigte Aufgabenblatt zusammen mit der <a href="/freigabeformular">unterschriebenen Freigabe</a> einer berechtigten Person ein. Die Freigabe muss genau die eingereichte Fassung und alle darin enthaltenen fremden Aufgaben, Texte, Bilder und Lösungen abdecken. Für eigene Bestandteile musst du selbst zur Freigabe berechtigt sein. Entferne Namen, Noten, Unterschriften und sonstige personenbezogene Angaben aus dem Aufgabenblatt. Anonymisierte eigene Notizen und Lösungswege dürfen auf dem Blatt bleiben. Weitere Hinweise findest du in den <a href="/uploadregeln">Uploadregeln</a>.</p>
+          <p>Reiche nur eine erlaubte, anonymisierte Kopie einer abgeschlossenen Prüfung zusammen mit der <a href="/freigabeformular">unterschriebenen Freigabe</a> einer berechtigten Person ein. Die Freigabe muss genau die eingereichte Fassung und alle darin enthaltenen fremden Aufgaben, Texte, Bilder und Lösungen abdecken. Für eigene Bestandteile musst du selbst zur Freigabe berechtigt sein. Entferne Namen, Noten, Unterschriften und sonstige personenbezogene Angaben aus dem Aufgabenblatt. Anonymisierte eigene Notizen und Lösungswege dürfen auf dem Blatt bleiben. Weitere Hinweise findest du in den <a href="/uploadregeln">Uploadregeln</a>.</p>
           <p>Die Moderation prüft den Upload vor der Veröffentlichung und kann ihn bei fehlender oder unklarer Freigabe, personenbezogenen Angaben, Rechtsverletzungen oder fehlendem Bezug zum Archiv ablehnen. Der unterschriebene Freigabebeleg dient der Prüfung und dem Nachweis der Nutzungsrechte. Er wird unabhängig vom Aufgabenblatt aufbewahrt und bleibt außerhalb des Archivs.</p>
         </section>
 

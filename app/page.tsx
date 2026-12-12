@@ -45,9 +45,9 @@ export default function Home() {
         <section className="green-cta" id="klausur-teilen" aria-labelledby="share-heading">
           <PixelTransition direction="to-green" />
           <h2 id="share-heading">Erst Freigabe holen, dann hochladen.</h2>
-          <p>Entferne persönliche Daten. Lass die fertige Fassung von der Person freigeben, die alle nötigen Rechte hat. Lade Blatt und Freigabe getrennt hoch.</p>
+          <p>Frag nach einer leeren Aufgabenfassung. Bearbeite nur eine erlaubte Kopie und lass sie von der berechtigten Person freigeben. Lade Blatt und Freigabe getrennt hoch.</p>
           <a className="primary submit-cta" href="/freigabeformular.pdf" target="_blank" rel="noopener noreferrer"><span>Freigabeformular öffnen</span><ArrowUpRight size={18} aria-hidden="true" /></a>
-          <small className="cta-reassurance"><strong>iPad-Tipp:</strong> Speichere das Formular als PDF oder mach einen Screenshot vom ganzen Blatt. Lass deine Lehrkraft mit dem Apple Pencil unterschreiben und lade die unterschriebene PDF oder das Bild hoch.</small>
+          <small className="cta-reassurance"><strong>iPad-Tipp:</strong> Die berechtigte Person kann das Freigabeformular direkt im PDF mit dem Apple Pencil unterschreiben.</small>
           <small className="cta-reassurance"><a href="/archiv?upload=1" style={{color:"inherit",textDecoration:"underline"}}>Freigabe schon da? Klausur hochladen</a></small>
         </section>
       </main>
