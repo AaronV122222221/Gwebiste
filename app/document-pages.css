@@ -131,3 +131,28 @@
 @media (max-width: 640px) {
   .archive-document-details { grid-template-columns: 1fr; }
 }
+
+.legal-page { margin-inline:auto; overflow-wrap:anywhere; }
+.legal-page section { scroll-margin-top: 40px; }
+.legal-page .inquiry { margin:22px 0; border-block:1px solid #d6e4dc; padding:16px 0; }
+.inquiry summary { color:#116946; font-weight:600; cursor:pointer; }
+.inquiry form { margin-top:18px; max-width:480px; }
+.inquiry textarea { border:1px solid #b4c6bc; padding:12px; border-radius:8px; resize:vertical; font:inherit; }
+.auth-panel label.auth-consent, .google-terms { display:flex; gap:10px; align-items:start; color:#414944; font-size:13px; line-height:1.55; margin:0 0 18px; }
+.auth-panel label.auth-consent input { flex:0 0 17px; width:17px; height:17px; margin:2px 0 0; accent-color:#116946; }
+.auth-panel .google-terms { display:block; margin:10px 0; font-size:12px; }
+.auth-panel .google-terms a,.modal .checkbox a,.modal p a:not(.primary),.account-upload-list article a { text-decoration:underline; text-underline-offset:2px; color:#116946; }
+.modal { overflow-wrap:anywhere; }
+.modal form.notice-form { gap:12px; margin-top:16px; }
+.modal form.notice-form small { line-height:1.45; color:#3e4943; }
+.notice-form .archive-report-selection { font-size:13px; margin:0; }
+.modal .form-grid > label { min-width:0; }
+.modal .checkbox input { min-width:16px; height:16px; }
+.site-footer-wrap .site-footer nav { flex-wrap:wrap; }
+@media(max-width:600px){
+ .modal form.notice-form { gap:10px; }
+ .modal form.notice-form textarea { min-height:68px; height:72px; }
+ .modal form.notice-form label { gap:5px; }
+ .modal form.notice-form input:not([type=checkbox]) { padding:9px; }
+ .legal-page h1 { font-size:clamp(26px,7vw,34px); hyphens:auto; }
+}

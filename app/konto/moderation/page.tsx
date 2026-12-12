@@ -4,6 +4,7 @@ import {useEffect, useState} from 'react';
 import {supabase as db} from '../../../lib/supabase';
 import SiteHeader from '../../site-header';
 import './moderation.css';
+import Inquiries,{replyTo} from './inquiries';
 import ModerationUsers from './users';
 import UploadHistory from './upload-history';
 import PermissionLog, {type PermissionRecord} from './permissions';
@@ -19,7 +20,7 @@ type Submission = {
   file_path?: string;
 };
 
-type Report = {id: string; title: string; reason: string};
+type Report = {document_id:string;reply_to?:string;sender?:string;confirmed?:boolean;id: string; title: string; reason: string};
 
 export default function ModerationPage() {
   const [access, setAccess] = useState<'loading'|'guest'|'denied'|'ready'|'error'>('loading');
@@ -120,7 +121,9 @@ export default function ModerationPage() {
   async function decide(id: string, approve: boolean, fields?: FormData) {
     if (!db || access !== 'ready' || busy) return;
     if (approve && (!fields || selected?.id !== id || !permission || !proofUrl || !fileUrl)) return;
-    if (approve && !window.confirm('Hast du Inhalt, Veröffentlichungsrechte, Anonymisierung und mögliche Duplikate geprüft?')) return;
+    if (approve && !window.confirm('Stimmen Beleg und Blatt überein? Prüfe alle Seiten, Metadaten, Fremdmaterial, anonyme Veröffentlichung, Titel und Thema. Keine vertrauliche oder noch ausstehende Prüfung freigeben.')) return;
+    const explanation=approve?null:reasonForRestriction();
+    if(!approve&&!explanation)return;
     setBusy(true);
     setNotice('');
     try {
@@ -129,7 +132,7 @@ export default function ModerationPage() {
           doc_id:id, verified_grantor:fields.get('grantor'), verified_role:permission?.grantor_role ?? null,
           verified_until:unlimitedPermission ? 'infinity' : fields.get('valid_through'),
         })
-        : await db.rpc('moderate_document', {doc_id:id, approve:false});
+        : await db.rpc('restrict_archive_document', {doc_id:id, explanation});
       if (error) throw error;
       setSubmissions(rows => rows.filter(row => row.id !== id));
       setLogVersion(version => version + 1);
@@ -145,12 +148,21 @@ export default function ModerationPage() {
     }
   }
 
-  async function resolveReport(id: string, withdraw: boolean) {
+  function reasonForRestriction(){
+    const value=window.prompt('Für das hochladende Konto sichtbar. Nenne betroffene Stelle, konkrete Tatsachen und verletzte Regel (AGB oder Gesetz). Keine Daten der meldenden Person. 15 bis 1200 Zeichen.')?.trim();
+    if(value&&(value.length<15||value.length>1200)){setNotice('Bitte 15 bis 1200 Zeichen als Grund angeben.');return null}
+    return value;
+  }
+  async function resolveReport(report: Report, withdraw: boolean) {
+    const id=report.id;
+    const explanation=withdraw?reasonForRestriction():null;
+    if(withdraw&&!explanation)return;
+    if(report.reply_to&&!window.confirm('Bitte die meldende Person über Eingang, Entscheidung, Begründung, erneute Prüfung per E-Mail und Rechtsweg informieren. Ist die Antwort vorbereitet?'))return;
     if (!db || access !== 'ready' || busy) return;
     setBusy(true);
     setNotice('');
     try {
-      const {error} = await db.rpc('resolve_report', {report_id:id, withdraw});
+      const {error} = withdraw?await db.rpc('restrict_archive_document',{doc_id:report.document_id,notice_id:id,explanation}):await db.rpc('resolve_report',{report_id:id,withdraw:false});
       if (error) throw error;
       setReports(rows => rows.filter(row => row.id !== id));
       setNotice(withdraw ? 'Dokument gesperrt.' : 'Meldung abgeschlossen.');
@@ -208,16 +220,17 @@ export default function ModerationPage() {
           {busy && selected.file_path && !fileUrl && <p role="status">Dateivorschau wird geladen.</p>}
           {fileUrl && <><p><a href={fileUrl} target="_blank" rel="noreferrer">Datei in neuem Tab öffnen</a></p><iframe title={'Vorschau: ' + selected.title} src={fileUrl} sandbox=""/></>}
         </section>}
+        {admin&&<Inquiries/>}
         {admin && <details className="moderation-reports">
           <summary>Inhaltsmeldungen{reportsUnavailable ? '' : ' (' + reports.length + ')'}</summary>
         {reportsUnavailable ? <p>Die Inhaltsmeldungen konnten nicht geladen werden.</p> : reports.length === 0 ? <p>Keine offenen Meldungen.</p> :
           <div className="moderation-table-scroll"><table>
             <thead><tr><th scope="col">Dokument</th><th scope="col">Grund</th><th scope="col">Aktionen</th></tr></thead>
             <tbody>{reports.map(report => <tr key={report.id}>
-              <th scope="row">{report.title}</th><td>{report.reason}</td>
+              <th scope="row"><a href={'/archiv/'+report.document_id} target="_blank" rel="noreferrer">{report.title}</a><br/><small>{report.id}</small></th><td style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{report.reason}<br/>{report.confirmed&&<small>Richtigkeit bestätigt</small>}<br/>{report.sender} {report.reply_to&&<a href={replyTo(report.reply_to,'Altklausuro · Meldung '+report.id)}>Antwort an {report.reply_to}</a>}</td>
               <td><div className="moderation-actions">
-                <button className="secondary" disabled={busy} onClick={() => resolveReport(report.id, false)}>Erledigt</button>
-                <button className="secondary" disabled={busy} onClick={() => resolveReport(report.id, true)}>Dokument sperren</button>
+                <button className="secondary" disabled={busy} onClick={() => resolveReport(report, false)}>Erledigt</button>
+                <button className="secondary" disabled={busy} onClick={() => resolveReport(report, true)}>Dokument sperren</button>
               </div></td>
             </tr>)}</tbody>
           </table></div>}
